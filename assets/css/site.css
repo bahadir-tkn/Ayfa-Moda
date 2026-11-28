@@ -54,7 +54,9 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 /* JS açıkken sayfa <main> içinde kayar (adres çubuğu sabit kalır, sahne zıplamaz) */
 .js, .js body { height: 100%; overflow: hidden; }
-.js .scroller { height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: none; scroll-behavior: smooth; outline: none; }
+/* 1 px kısa: Chrome (Android) tam ekranı dolduran kaydırma alanını "ana kaydırıcı" sayıp
+   adres çubuğunu yine gizliyor. Ekranı tam doldurmayınca çubuk hep yerinde kalır. */
+.js .scroller { height: calc(100% - 1px); overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: none; scroll-behavior: smooth; outline: none; }
 @media (prefers-reduced-motion: reduce) { html, .js .scroller { scroll-behavior: auto; } }
 body {
   margin: 0; background: var(--wall); color: var(--on-wall);
@@ -117,7 +119,7 @@ ul { padding: 0; list-style: none; }
 /* ---------- Askılık sahnesi ---------- */
 .rail { position: relative; }
 .stage {
-  position: relative; height: 100vh; height: 100svh; overflow: hidden;
+  position: relative; height: calc(100vh - 1px); height: calc(100svh - 1px); overflow: hidden;
   background:
     radial-gradient(120% 70% at 50% -10%, rgba(255, 214, 170, .10), transparent 60%),
     repeating-linear-gradient(90deg, rgba(255,255,255,.022) 0 1px, transparent 1px 34px),
