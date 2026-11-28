@@ -1,31 +1,45 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ayfa Moda</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Ayfa Moda, Isparta Fatih Çarşısı'nda kadın ve tesettür giyim butiği. Günlük kombinlerden özel davetlere modern, zarif ve rahat parçalar. Haftanın 7 günü açık.">
+<title>Ayfa Moda · Isparta’da kadın ve tesettür giyim</title>
+<meta name="description" content="Ayfa Moda, Isparta Fatih Çarşısı’nda kadın ve tesettür giyim butiği. Günlük kombinlerden özel davetlere parçalar. Haftanın 7 günü açık.">
+<meta name="theme-color" content="#FAF8F5">
+<!--
+  YAYIN ADRESİ: Gerçek yayın adresi (alan adı veya GitHub Pages adresi) netleşince
+  aşağıdaki üç satırı açın ve ADRES kısmını değiştirin. Alan adı uydurulmadı.
+  <link rel="canonical" href="https://ADRES/">
+  <meta property="og:url" content="https://ADRES/">
+  <meta property="og:image" content="https://ADRES/assets/img/og-ayfa.jpg">
+-->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Ayfa Moda">
 <meta property="og:title" content="Ayfa Moda · Isparta">
-<meta property="og:description" content="Isparta Fatih Çarşısı'nda kadın ve tesettür giyim butiği. Haftanın 7 günü açık.">
+<meta property="og:description" content="Fatih Çarşısı’nda kadın ve tesettür giyim butiği. Haftanın 7 günü açık.">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:image" content="assets/img/pembe-kemerli-elbise-1200.jpg">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<meta property="og:image" content="assets/img/og-ayfa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="assets/img/pembe-kemerli-elbise-1200.webp" imagesrcset="assets/img/pembe-kemerli-elbise-600.webp 600w, assets/img/pembe-kemerli-elbise-1200.webp 1200w" imagesizes="(min-width: 1024px) 38vw, 64vw" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.remove("no-js"); document.documentElement.classList.add("js");</script>
+<script src="assets/js/site.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ClothingStore",
   "name": "Ayfa Moda",
-  "description": "Isparta'da kadın giyim ve tesettür giyim butiği.",
-  "telephone": "+90 505 076 70 76",
+  "description": "Isparta’da kadın giyim ve tesettür giyim butiği.",
+  "telephone": "+905050767076",
   "email": "moda.ayfa@gmail.com",
-  "logo": "assets/img/logo.png",
-  "image": "assets/img/pembe-kemerli-elbise-1200.jpg",
+  "logo": "assets/img/logo-ayfa.png",
+  "image": "assets/img/og-ayfa.jpg",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Yayla Mahallesi, 1612. Sokak, Fatih Çarşısı No: 5, İç Kapı No: 35",
@@ -43,524 +57,302 @@
   "hasMap": "https://maps.app.goo.gl/CuXjT99xiV7C2sVJ7"
 }
 </script>
-<style>
-/* Yerleşim: asimetrik 7/5 hero → iki sütunlu tanıtım → dergi ızgarası koleksiyon →
-   ton farklı yorum şeridi → "İç Kapı 35" kapı levhalı ziyaret bloğu. Kart yok, ince çizgi + boşluk. */
-:root {
-  /* Tek, sıcak açık tema: logo ve stüdyo fotoğraflarının fildişi zemini */
-  --bg: #FAF8F5;        /* ana zemin, fildişi */
-  --surface: #F2EDE6;   /* ikincil yüzey, krem */
-  --ink: #1C1917;       /* ana metin ve CTA zemini, antrasit */
-  --muted: #57534E;     /* ikincil metin */
-  --accent: #1C1917;    /* ana CTA: antrasit üzerine beyaz */
-  --on-accent: #FFFFFF;
-  --line: #E2DBD1;
-  --gold: #B08D57;      /* logodaki altın: süs, çizgi, yıldız */
-  color-scheme: light;
-
-  --font-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
-  --font-body: "Work Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
-
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
-  --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
-  --max: 1280px;
-  --gutter: max(16px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-body::before {
-  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
-  z-index: 30; background: var(--bg);
-}
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
-.wrap {
-  max-width: var(--max);
-  margin-inline: auto;
-  padding-left: var(--gutter);
-  padding-right: var(--gutter-r);
-}
-@media (min-width: 900px) {
-  .wrap { padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); }
-}
-
-h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; text-wrap: balance; letter-spacing: 0; }
-/* Okunurluk: Bodoni Moda'nın büyük optik boyutundaki kıl çizgiler ekranda kayboluyordu.
-   Tüm başlık yazılarında küçük optik boyut (daha kalın ince çizgiler) kullanılır. */
-.brand, .about-text, .quotes blockquote, .score-num, .plate-num, h1, h2, h3 { font-variation-settings: "opsz" 11; }
-h1 { font-size: clamp(3rem, 8.4vw, 7rem); line-height: 0.98; font-variation-settings: "opsz" 11; }
-h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.04; font-variation-settings: "opsz" 11; }
-h3 { font-size: 1.75rem; line-height: 1.15; }
-p { margin: 0; }
-
-.skip { position: absolute; left: -9999px; top: 0; }
-.skip:focus { left: var(--s4); top: var(--s4); z-index: 50; background: var(--ink); color: var(--bg); padding: var(--s2) var(--s4); }
-
-/* ---------- Üst bar ---------- */
-.top {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); min-height: 72px; }
-.brand { display: inline-flex; align-items: center; gap: var(--s3); font-family: var(--font-display); font-weight: 500; font-size: 1.625rem; text-decoration: none; letter-spacing: 0.01em; line-height: 1; }
-.brand img { width: 52px; height: 52px; }
-.foot .brand img { width: 44px; height: 44px; }
-.nav { display: none; gap: var(--s6); }
-.nav a { text-decoration: none; font-size: 15px; color: var(--muted); padding-block: var(--s2); border-bottom: 1px solid transparent; }
-.nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
-.top-call { font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.top-call:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (min-width: 900px) { .nav { display: flex; } }
-
-/* ---------- Buton ---------- */
-.btn {
-  display: inline-flex; align-items: center; gap: var(--s3);
-  min-height: 52px; padding: 0 var(--s6);
-  background: var(--accent); color: var(--on-accent);
-  font: 500 16px/1 var(--font-body); text-decoration: none;
-  border: 1px solid var(--accent); border-radius: 0;
-  transition: background-color .2s ease, color .2s ease;
-}
-.btn:hover { background: transparent; color: var(--accent); }
-.btn svg { width: 20px; height: 20px; flex: none; }
-.link {
-  font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px;
-  text-underline-offset: 6px; text-decoration-color: var(--line);
-  transition: text-decoration-color .2s ease;
-}
-.link:hover { text-decoration-color: currentColor; }
-
-/* ---------- Hero ---------- */
-.hero .wrap {
-  display: grid; gap: var(--s7);
-  padding-block: var(--s7) var(--s8);
-}
-.hero-copy { display: grid; gap: var(--s6); align-content: end; min-width: 0; }
-.hero-lead { font-size: 1.1875rem; max-width: 34ch; color: var(--muted); }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5) var(--s6); }
-.status { display: flex; align-items: center; gap: var(--s3); font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
-.status[data-open="true"] .dot { background: var(--gold); }
-.hero-media { min-width: 0; margin: 0; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.photo { width: 100%; height: auto; object-fit: cover; background: var(--surface); }
-.hero-media .photo { aspect-ratio: 3 / 4; }
-@media (min-width: 900px) {
-  .hero .wrap { grid-template-columns: 7fr 5fr; gap: var(--s8); padding-block: var(--s9) var(--s9); align-items: end; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero h1 { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) both; }
-  .hero-media .photo { animation: settle 1.6s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes rise { from { transform: translateY(18px); } to { transform: none; } }
-  @keyframes settle { from { transform: scale(1.03); } to { transform: none; } }
-}
-
-/* ---------- Bölüm temeli ---------- */
-.section .wrap { padding-block: var(--s9); }
-@media (min-width: 900px) { .section .wrap { padding-block: var(--s10); } }
-.rule { border-top: 1px solid var(--line); }
-
-/* ---------- Tanıtım ---------- */
-.about .wrap { display: grid; gap: var(--s7); }
-.about-text {
-  font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.125rem);
-  line-height: 1.35; max-width: 32ch; margin: 0;
-}
-.about-text footer { margin-top: var(--s5); font: 400 14px/1.5 var(--font-body); color: var(--muted); }
-.facts { margin: 0; display: grid; border-top: 1px solid var(--line); }
-.facts div { display: grid; gap: var(--s1); padding-block: var(--s5); border-bottom: 1px solid var(--line); }
-.facts dt { font-size: 14px; color: var(--muted); }
-.facts dd { margin: 0; font-size: 17px; }
-@media (min-width: 900px) {
-  .about .wrap { grid-template-columns: 4fr 8fr; gap: var(--s8); }
-  .about-body { display: grid; grid-template-columns: 1fr; gap: var(--s8); }
-  .facts div { grid-template-columns: 10rem 1fr; gap: var(--s5); }
-}
-
-/* ---------- Koleksiyon ---------- */
-.coll-head { display: grid; gap: var(--s4); margin-bottom: var(--s7); }
-.coll-head p { color: var(--muted); max-width: 46ch; }
-/* Mobil: 2 sütun, yatay görseller tam genişlik. Masaüstü: oranlarına göre eşit yükseklikte satırlar. */
-.gallery { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: var(--s3); }
-.gallery .row { display: contents; }
-.gallery figure { margin: 0; min-width: 0; display: grid; gap: var(--s2); align-content: start; }
-.ask { display: inline-flex; align-items: center; gap: var(--s2); justify-self: start; min-height: 32px; font-size: 14px; color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
-.ask:hover { color: var(--ink); border-bottom-color: var(--gold); }
-.ask svg { width: 16px; height: 16px; color: var(--gold); }
-.gallery .photo { aspect-ratio: 4 / 5; }
-.gallery .wide { grid-column: 1 / -1; }
-.gallery .wide .photo { aspect-ratio: 5 / 4; }
-@media (min-width: 900px) {
-  .gallery { display: grid; grid-template-columns: 1fr; gap: var(--s4); }
-  .gallery .row { display: flex; gap: var(--s4); }
-  .gallery figure { flex: var(--ar) 1 0; }
-  .gallery .photo, .gallery .wide .photo { aspect-ratio: var(--ar); }
-}
-.coll-foot { margin-top: var(--s7); display: flex; flex-wrap: wrap; gap: var(--s5) var(--s6); align-items: center; }
-.coll-foot p { color: var(--muted); flex-basis: 100%; }
-.btn-line { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn-line:hover { background: var(--ink); color: var(--bg); }
-@media (min-width: 700px) {
-  .coll-head { grid-template-columns: 1fr 1fr; align-items: end; }
-}
-
-/* ---------- Yorumlar ---------- */
-.reviews { background: var(--surface); }
-.reviews .wrap { display: grid; gap: var(--s8); }
-.score { display: grid; gap: var(--s3); align-content: start; }
-.score-num {
-  font-family: var(--font-display); font-size: clamp(6rem, 16vw, 11rem);
-  line-height: 0.85; font-variation-settings: "opsz" 11; font-variant-numeric: lining-nums;
-}
-.stars { display: flex; gap: var(--s1); color: var(--gold); }
-.stars svg { width: 20px; height: 20px; }
-.score p { color: var(--muted); }
-.quotes { display: grid; gap: var(--s7); margin: 0; padding: 0; list-style: none; }
-.quotes li { border-top: 1px solid var(--line); padding-top: var(--s5); }
-.quotes blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: 1.3; }
-.quotes cite { display: block; margin-top: var(--s4); font: normal 14px/1.5 var(--font-body); color: var(--muted); }
-@media (min-width: 900px) { .reviews .wrap { grid-template-columns: 4fr 8fr; } }
-
-/* ---------- Ziyaret ---------- */
-.visit-head { margin-bottom: var(--s8); max-width: 20ch; }
-.visit-grid { display: grid; gap: var(--s8); }
-.plate {
-  display: grid; gap: var(--s4); align-content: start;
-  border: 1px solid var(--gold); padding: var(--s6) var(--s5) var(--s5);
-}
-.plate-label { font-size: 14px; color: var(--muted); }
-.plate-num { color: var(--gold); font-family: var(--font-display); font-size: clamp(7rem, 18vw, 10rem); line-height: 0.8; font-variation-settings: "opsz" 11; }
-.plate address { font-style: normal; border-top: 1px solid var(--line); padding-top: var(--s4); }
-.block h3 { font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: var(--s4); letter-spacing: 0; }
-.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.hours th, .hours td { text-align: left; padding: var(--s3) 0; border-bottom: 1px solid var(--line); font-weight: 400; }
-.hours td { text-align: right; }
-.hours tr[aria-current="date"] th, .hours tr[aria-current="date"] td { font-weight: 600; color: var(--ink); }
-.hours tr[aria-current="date"] th::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-right: var(--s2); vertical-align: middle; }
-.hours tr[aria-current="date"] th::after { content: " · bugün"; font-weight: 400; }
-.contact { display: grid; gap: var(--s6); align-content: start; }
-.contact dl { margin: 0; display: grid; gap: var(--s5); }
-.contact dt { font-size: 14px; color: var(--muted); }
-.contact dd { margin: var(--s1) 0 0; font-size: 19px; font-variant-numeric: tabular-nums; }
-.contact dd .tel { text-decoration: none; }
-.contact dd .tel:hover { text-decoration: underline; text-underline-offset: 4px; }
-.contact dd small { margin-top: var(--s1); display: block; font-size: 15px; color: var(--muted); }
-.contact-actions { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s6); align-items: center; }
-@media (min-width: 700px) { .visit-grid { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1100px) { .visit-grid { grid-template-columns: 4fr 4fr 4fr; gap: var(--s7); } }
-
-/* ---------- Alt bilgi ---------- */
-.foot { border-top: 1px solid var(--line); }
-.foot .wrap { display: grid; gap: var(--s5); padding-block: var(--s7); font-size: 15px; color: var(--muted); }
-.foot .brand { color: var(--ink); }
-.foot a { text-underline-offset: 4px; }
-@media (min-width: 900px) { .foot .wrap { grid-template-columns: auto 1fr auto; align-items: baseline; gap: var(--s7); } }
-
-/* ---------- Mobil aksiyon çubuğu ---------- */
-.dock {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
-  display: grid; grid-template-columns: 1fr 1.4fr 1fr;
-  background: var(--bg); border-top: 1px solid var(--line);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
-}
-.dock a {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  min-height: 60px; text-decoration: none; font-size: 13px; font-weight: 500;
-}
-.dock a + a { border-left: 1px solid var(--line); }
-.dock a.primary { background: var(--accent); color: var(--on-accent); border-left: 0; }
-.dock svg { width: 20px; height: 20px; }
-body { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
-@media (min-width: 900px) { .dock { display: none; } body { padding-bottom: 0; } }
-
-.icon { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
-</style>
 </head>
 <body>
-<div lang="tr">
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#"><img src="assets/img/logo.png" alt="" width="52" height="52">Ayfa Moda</a>
-    <nav class="nav" aria-label="Ana menü">
-      <a href="#magaza">Mağaza</a>
-      <a href="#koleksiyon">Koleksiyon</a>
-      <a href="#yorumlar">Yorumlar</a>
-      <a href="#ziyaret">Ziyaret</a>
+<header class="top" id="ust">
+  <div class="top-in">
+    <a class="brand" href="#icerik" aria-label="Ayfa Moda, sayfanın başı">
+      <picture><source type="image/webp" srcset="assets/img/logo-ayfa-128.webp"><img src="assets/img/logo-ayfa-128.png" alt="" width="128" height="128"></picture>
+      <span class="brand-name">Ayfa Moda</span>
+    </a>
+    <nav class="nav" id="menu" aria-label="Ana menü">
+      <ul>
+        <li><a href="#koleksiyon">Koleksiyon</a></li>
+        <li><a href="#magaza">Mağaza</a></li>
+        <li><a href="#yorumlar">Yorumlar</a></li>
+        <li><a href="#ziyaret">Ziyaret</a></li>
+      </ul>
+      <div class="nav-extra">
+        <a class="nav-tel" href="tel:+905050767076">0505 076 70 76</a>
+        <a href="https://www.instagram.com/ayfa_moda_/" target="_blank" rel="noopener">Instagram · @ayfa_moda_</a>
+      </div>
     </nav>
-    <a class="top-call" href="tel:+905050767076">0505 076 70 76</a>
+    <a class="top-cta" aria-label="WhatsApp’tan yazın" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span>WhatsApp</span></a>
+    <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" hidden>
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="menu-label">Menü</span>
+    </button>
   </div>
 </header>
 
-<main id="icerik">
+<main id="icerik" tabindex="-1">
 
   <section class="hero" aria-labelledby="hero-baslik">
-    <div class="wrap">
-      <div class="hero-copy">
-        <h1 id="hero-baslik">Isparta’da kadın ve tesettür giyim</h1>
-        <p class="hero-lead">Modern, zarif ve rahat parçalar. Günlük kombinlerden özel davetlere, Fatih Çarşısı’ndaki mağazamızda.</p>
-        <div class="hero-actions">
-          <a class="btn" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8a4 4 0 0 1-2.1-2.1l.8-1-1-2z"/></svg>
-            WhatsApp’tan yazın
-          </a>
-          <a class="link" href="#ziyaret">Adres ve saatler</a>
-        </div>
-        <p class="status" id="durum" data-open="unknown">
-          <span class="dot" aria-hidden="true"></span>
-          <span id="durum-metin">Pzt–Cmt 09:00–20:00 · Paz 12:00–20:00</span>
-        </p>
+    <div class="hero-copy">
+      <h1 id="hero-baslik" class="h-in" style="--d:0">Isparta’da kadın ve tesettür giyim</h1>
+      <p class="hero-lead h-in" style="--d:1">Günlük kombinlerden davetlere, modern ve rahat parçalar. Fatih Çarşısı, iç kapı 35.</p>
+      <div class="hero-actions h-in" style="--d:2">
+        <a class="btn" href="#koleksiyon">Koleksiyonu keşfet <svg class="i arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-line" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizdeki%2001%20numaral%C4%B1%20foto%C4%9Fraftaki%20%C3%BCr%C3%BCn%C3%BC%20sormak%20istiyorum%3A%20Pembe%2C%20kahverengi%20kemerli%20uzun%20elbise." data-wa="1" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg> WhatsApp’tan sor</a>
       </div>
-      <figure class="hero-media">
-        <img class="photo" src="assets/img/pembe-kemerli-elbise-1200.jpg" srcset="assets/img/pembe-kemerli-elbise-600.jpg 600w, assets/img/pembe-kemerli-elbise-1200.jpg 1200w" sizes="(min-width: 900px) 40vw, 100vw" width="1200" height="1600" alt="Pembe, kahverengi kemerli uzun elbise" fetchpriority="high">
+      <p class="status h-in" style="--d:3" id="durum" data-open="unknown" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="durum-metin">Pzt–Cmt 09:00–20:00 · Paz 12:00–20:00</span>
+      </p>
+    </div>
+    <div class="hero-media">
+      <figure class="hero-main" id="pembe-kemerli-elbise">
+        <a class="tile-media" href="assets/img/pembe-kemerli-elbise-1200.jpg" data-lightbox="0" data-desc="Pembe, kahverengi kemerli uzun elbise" data-num="01" aria-label="Büyüt: Pembe, kahverengi kemerli uzun elbise">
+          <picture><source type="image/webp" srcset="assets/img/pembe-kemerli-elbise-600.webp 600w, assets/img/pembe-kemerli-elbise-1200.webp 1200w" sizes="(min-width: 1024px) 38vw, 64vw"><img class="ph" src="assets/img/pembe-kemerli-elbise-1200.jpg" srcset="assets/img/pembe-kemerli-elbise-600.jpg 600w, assets/img/pembe-kemerli-elbise-1200.jpg 1200w" sizes="(min-width: 1024px) 38vw, 64vw" width="1200" height="1600" fetchpriority="high" decoding="async" alt="Pembe uzun elbise, belinde kahverengi kemer; manken önden duruyor"></picture>
+        </a>
+        <figcaption><span class="tile-num">01</span> Pembe, kahverengi kemerli uzun elbise</figcaption>
+      </figure>
+      <figure class="hero-side" id="pliseli-etekler" data-parallax="-0.08">
+        <a class="tile-media" href="assets/img/pliseli-etekler-1200.jpg" data-lightbox="1" data-desc="Farklı renklerde pliseli uzun etekler" data-num="02" aria-label="Büyüt: Farklı renklerde pliseli uzun etekler">
+          <picture><source type="image/webp" srcset="assets/img/pliseli-etekler-600.webp 600w, assets/img/pliseli-etekler-1200.webp 1088w" sizes="(min-width: 1024px) 20vw, 34vw"><img class="ph" src="assets/img/pliseli-etekler-1200.jpg" srcset="assets/img/pliseli-etekler-600.jpg 600w, assets/img/pliseli-etekler-1200.jpg 1088w" sizes="(min-width: 1024px) 20vw, 34vw" width="1088" height="1344" loading="lazy" decoding="async" alt="Kahverengi, bordo, siyah, taba, lacivert, krem ve haki renklerde pliseli uzun etekler"></picture>
+        </a>
+        <figcaption><span class="tile-num">02</span> Farklı renklerde pliseli uzun etekler <a class="sr-only" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizdeki%2002%20numaral%C4%B1%20foto%C4%9Fraftaki%20%C3%BCr%C3%BCn%C3%BC%20sormak%20istiyorum%3A%20Farkl%C4%B1%20renklerde%20pliseli%20uzun%20etekler." data-wa="2" target="_blank" rel="noopener">WhatsApp’tan sor: Farklı renklerde pliseli uzun etekler</a></figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section about rule" id="magaza" aria-labelledby="magaza-baslik">
-    <div class="wrap">
-      <h2 id="magaza-baslik">Mağaza</h2>
-      <div class="about-body">
-        <blockquote class="about-text">
-          <p>Ayfa Moda, Isparta’da kadın giyim alanında şıklığı ve kaliteyi bir araya getiren özel bir butiktir. Her yaşa ve tarza hitap eden modern, zarif ve rahat parçalarıyla kadınların gardıroplarına değer katmayı hedefler. Günlük kombinlerden özel davetlere kadar geniş ürün yelpazesi sunan Ayfa Moda, müşteri memnuniyetini ön planda tutarak en trend seçenekleri uygun fiyatlarla buluşturur.</p>
-        </blockquote>
-        <dl class="facts">
-          <div><dt>Ürünler</dt><dd>Kadın giyim ve tesettür giyim</dd></div>
-          <div><dt>Kullanım</dt><dd>Günlük kombinler ve özel davetler</dd></div>
-          <div><dt>Ödeme</dt><dd>Kredi kartı, banka kartı ve NFC ile mobil ödeme</dd></div>
-          <div><dt>Açık günler</dt><dd>Haftanın 7 günü</dd></div>
-        </dl>
+  <section class="coll" id="koleksiyon" aria-labelledby="koleksiyon-baslik">
+    <div class="coll-head">
+      <h2 id="koleksiyon-baslik" data-reveal>Koleksiyon</h2>
+      <p data-reveal>Mağazadaki parçalardan seçtiklerimiz. Fotoğrafa dokunup büyütün; beğendiğinizi numarasıyla WhatsApp’tan sorun.</p>
+    </div>
+    <div class="grid">
+        <figure class="tile t-feature" id="cicekli-elbise" data-reveal style="--ar:0.810">
+          <a class="tile-media" href="assets/img/cicekli-elbise-1200.jpg" data-lightbox="2" data-desc="Çiçek desenli, kuşaklı uzun elbise" data-num="03" aria-label="Büyüt: Çiçek desenli, kuşaklı uzun elbise">
+            <picture><source type="image/webp" srcset="assets/img/cicekli-elbise-600.webp 600w, assets/img/cicekli-elbise-1200.webp 1170w" sizes="(min-width: 1024px) 40vw, 100vw"><img class="ph" src="assets/img/cicekli-elbise-1200.jpg" srcset="assets/img/cicekli-elbise-600.jpg 600w, assets/img/cicekli-elbise-1200.jpg 1170w" sizes="(min-width: 1024px) 40vw, 100vw" width="1170" height="1445" loading="lazy" decoding="async" alt="Turuncu ve pembe çiçek desenli, kuşaklı uzun elbise"></picture>
+            <span class="tile-zoom" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          </a>
+          <figcaption>
+            <span class="tile-num">03</span>
+            <span class="tile-desc">Çiçek desenli, kuşaklı uzun elbise</span>
+            <a class="tile-ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizdeki%2003%20numaral%C4%B1%20foto%C4%9Fraftaki%20%C3%BCr%C3%BCn%C3%BC%20sormak%20istiyorum%3A%20%C3%87i%C3%A7ek%20desenli%2C%20ku%C5%9Fakl%C4%B1%20uzun%20elbise." data-wa="3" target="_blank" rel="noopener" aria-label="WhatsApp’tan sor: Çiçek desenli, kuşaklı uzun elbise"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span>Sor</span></a>
+          </figcaption>
+        </figure>
+        <figure class="tile t-mid" id="yesil-cicekli-elbise" data-reveal style="--ar:0.804">
+          <a class="tile-media" href="assets/img/yesil-cicekli-elbise-1200.jpg" data-lightbox="3" data-desc="Yeşil çiçek desenli, kuşaklı uzun elbise" data-num="04" aria-label="Büyüt: Yeşil çiçek desenli, kuşaklı uzun elbise">
+            <picture><source type="image/webp" srcset="assets/img/yesil-cicekli-elbise-600.webp 600w, assets/img/yesil-cicekli-elbise-1200.webp 1158w" sizes="(min-width: 1024px) 32vw, 50vw"><img class="ph" src="assets/img/yesil-cicekli-elbise-1200.jpg" srcset="assets/img/yesil-cicekli-elbise-600.jpg 600w, assets/img/yesil-cicekli-elbise-1200.jpg 1158w" sizes="(min-width: 1024px) 32vw, 50vw" width="1158" height="1440" loading="lazy" decoding="async" alt="Açık yeşil zemin üzerine küçük çiçek desenli, kuşaklı uzun elbise"></picture>
+            <span class="tile-zoom" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          </a>
+          <figcaption>
+            <span class="tile-num">04</span>
+            <span class="tile-desc">Yeşil çiçek desenli, kuşaklı uzun elbise</span>
+            <a class="tile-ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizdeki%2004%20numaral%C4%B1%20foto%C4%9Fraftaki%20%C3%BCr%C3%BCn%C3%BC%20sormak%20istiyorum%3A%20Ye%C5%9Fil%20%C3%A7i%C3%A7ek%20desenli%2C%20ku%C5%9Fakl%C4%B1%20uzun%20elbise." data-wa="4" target="_blank" rel="noopener" aria-label="WhatsApp’tan sor: Yeşil çiçek desenli, kuşaklı uzun elbise"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span>Sor</span></a>
+          </figcaption>
+        </figure>
+        <figure class="tile t-small t-drop" id="cicekli-elbiseler-askida" data-reveal style="--ar:0.805">
+          <a class="tile-media" href="assets/img/cicekli-elbiseler-askida-1200.jpg" data-lightbox="4" data-desc="Askıda çiçek desenli elbiseler" data-num="05" aria-label="Büyüt: Askıda çiçek desenli elbiseler">
+            <picture><source type="image/webp" srcset="assets/img/cicekli-elbiseler-askida-600.webp 600w, assets/img/cicekli-elbiseler-askida-1200.webp 1153w" sizes="(min-width: 1024px) 24vw, 50vw"><img class="ph" src="assets/img/cicekli-elbiseler-askida-1200.jpg" srcset="assets/img/cicekli-elbiseler-askida-600.jpg 600w, assets/img/cicekli-elbiseler-askida-1200.jpg 1153w" sizes="(min-width: 1024px) 24vw, 50vw" width="1153" height="1433" loading="lazy" decoding="async" alt="Altın askılıkta beş farklı renkte çiçek desenli elbise"></picture>
+            <span class="tile-zoom" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          </a>
+          <figcaption>
+            <span class="tile-num">05</span>
+            <span class="tile-desc">Askıda çiçek desenli elbiseler</span>
+            <a class="tile-ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizdeki%2005%20numaral%C4%B1%20foto%C4%9Fraftaki%20%C3%BCr%C3%BCn%C3%BC%20sormak%20istiyorum%3A%20Ask%C4%B1da%20%C3%A7i%C3%A7ek%20desenli%20elbiseler." data-wa="5" target="_blank" rel="noopener" aria-label="WhatsApp’tan sor: Askıda çiçek desenli elbiseler"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span>Sor</span></a>
+          </figcaption>
+        </figure>
+        <figure class="tile t-wide" id="pembe-gomlek-detay" data-reveal style="--ar:1.125">
+          <a class="tile-media" href="assets/img/pembe-gomlek-detay-1200.jpg" data-lightbox="5" data-desc="Pembe fırfırlı gömlek, yakın plan" data-num="06" aria-label="Büyüt: Pembe fırfırlı gömlek, yakın plan">
+            <picture><source type="image/webp" srcset="assets/img/pembe-gomlek-detay-600.webp 600w, assets/img/pembe-gomlek-detay-1200.webp 1200w" sizes="(min-width: 1024px) 56vw, 100vw"><img class="ph" src="assets/img/pembe-gomlek-detay-1200.jpg" srcset="assets/img/pembe-gomlek-detay-600.jpg 600w, assets/img/pembe-gomlek-detay-1200.jpg 1200w" sizes="(min-width: 1024px) 56vw, 100vw" width="1200" height="1067" loading="lazy" decoding="async" alt="Pembe fırfırlı gömleğin üç açıdan yakın plan görüntüsü"></picture>
+            <span class="tile-zoom" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          </a>
+          <figcaption>
+            <span class="tile-num">06</span>
+            <span class="tile-desc">Pembe fırfırlı gömlek, yakın plan</span>
+            <a class="tile-ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizdeki%2006%20numaral%C4%B1%20foto%C4%9Fraftaki%20%C3%BCr%C3%BCn%C3%BC%20sormak%20istiyorum%3A%20Pembe%20f%C4%B1rf%C4%B1rl%C4%B1%20g%C3%B6mlek%2C%20yak%C4%B1n%20plan." data-wa="6" target="_blank" rel="noopener" aria-label="WhatsApp’tan sor: Pembe fırfırlı gömlek, yakın plan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span>Sor</span></a>
+          </figcaption>
+        </figure>
+        <figure class="tile t-side" id="cizgili-elbise" data-reveal style="--ar:0.754">
+          <a class="tile-media" href="assets/img/cizgili-elbise-1200.jpg" data-lightbox="6" data-desc="Çizgili, kuşaklı uzun elbise" data-num="07" aria-label="Büyüt: Çizgili, kuşaklı uzun elbise">
+            <picture><source type="image/webp" srcset="assets/img/cizgili-elbise-600.webp 600w, assets/img/cizgili-elbise-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 50vw"><img class="ph" src="assets/img/cizgili-elbise-1200.jpg" srcset="assets/img/cizgili-elbise-600.jpg 600w, assets/img/cizgili-elbise-1200.jpg 1200w" sizes="(min-width: 1024px) 40vw, 50vw" width="1200" height="1592" loading="lazy" decoding="async" alt="Kırmızı-beyaz ince çizgili, yandan kuşaklı uzun elbise askıda"></picture>
+            <span class="tile-zoom" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          </a>
+          <figcaption>
+            <span class="tile-num">07</span>
+            <span class="tile-desc">Çizgili, kuşaklı uzun elbise</span>
+            <a class="tile-ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizdeki%2007%20numaral%C4%B1%20foto%C4%9Fraftaki%20%C3%BCr%C3%BCn%C3%BC%20sormak%20istiyorum%3A%20%C3%87izgili%2C%20ku%C5%9Fakl%C4%B1%20uzun%20elbise." data-wa="7" target="_blank" rel="noopener" aria-label="WhatsApp’tan sor: Çizgili, kuşaklı uzun elbise"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span>Sor</span></a>
+          </figcaption>
+        </figure>
+        <figure class="tile t-third" id="bordo-pliseli-takim" data-reveal style="--ar:0.750">
+          <a class="tile-media" href="assets/img/bordo-pliseli-takim-1200.jpg" data-lightbox="7" data-desc="Bordo gömlek ve pliseli etek takım" data-num="08" aria-label="Büyüt: Bordo gömlek ve pliseli etek takım">
+            <picture><source type="image/webp" srcset="assets/img/bordo-pliseli-takim-600.webp 600w, assets/img/bordo-pliseli-takim-1200.webp 1080w" sizes="(min-width: 1024px) 32vw, 50vw"><img class="ph" src="assets/img/bordo-pliseli-takim-1200.jpg" srcset="assets/img/bordo-pliseli-takim-600.jpg 600w, assets/img/bordo-pliseli-takim-1200.jpg 1080w" sizes="(min-width: 1024px) 32vw, 50vw" width="1080" height="1440" loading="lazy" decoding="async" alt="Bordo kuşaklı gömlek ve pliseli uzun etekten oluşan takım"></picture>
+            <span class="tile-zoom" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          </a>
+          <figcaption>
+            <span class="tile-num">08</span>
+            <span class="tile-desc">Bordo gömlek ve pliseli etek takım</span>
+            <a class="tile-ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizdeki%2008%20numaral%C4%B1%20foto%C4%9Fraftaki%20%C3%BCr%C3%BCn%C3%BC%20sormak%20istiyorum%3A%20Bordo%20g%C3%B6mlek%20ve%20pliseli%20etek%20tak%C4%B1m." data-wa="8" target="_blank" rel="noopener" aria-label="WhatsApp’tan sor: Bordo gömlek ve pliseli etek takım"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span>Sor</span></a>
+          </figcaption>
+        </figure>
+        <figure class="tile t-third t-drop" id="siyah-takim" data-reveal style="--ar:0.750">
+          <a class="tile-media" href="assets/img/siyah-takim-1200.jpg" data-lightbox="8" data-desc="Siyah, kuşaklı gömlek ve pantolon takım" data-num="09" aria-label="Büyüt: Siyah, kuşaklı gömlek ve pantolon takım">
+            <picture><source type="image/webp" srcset="assets/img/siyah-takim-600.webp 600w, assets/img/siyah-takim-1200.webp 1080w" sizes="(min-width: 1024px) 32vw, 50vw"><img class="ph" src="assets/img/siyah-takim-1200.jpg" srcset="assets/img/siyah-takim-600.jpg 600w, assets/img/siyah-takim-1200.jpg 1080w" sizes="(min-width: 1024px) 32vw, 50vw" width="1080" height="1440" loading="lazy" decoding="async" alt="Siyah üzerine küçük beyaz noktalı, kuşaklı gömlek ve pantolon takım"></picture>
+            <span class="tile-zoom" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          </a>
+          <figcaption>
+            <span class="tile-num">09</span>
+            <span class="tile-desc">Siyah, kuşaklı gömlek ve pantolon takım</span>
+            <a class="tile-ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizdeki%2009%20numaral%C4%B1%20foto%C4%9Fraftaki%20%C3%BCr%C3%BCn%C3%BC%20sormak%20istiyorum%3A%20Siyah%2C%20ku%C5%9Fakl%C4%B1%20g%C3%B6mlek%20ve%20pantolon%20tak%C4%B1m." data-wa="9" target="_blank" rel="noopener" aria-label="WhatsApp’tan sor: Siyah, kuşaklı gömlek ve pantolon takım"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span>Sor</span></a>
+          </figcaption>
+        </figure>
+        <figure class="tile t-third" id="mavi-takim" data-reveal style="--ar:0.750">
+          <a class="tile-media" href="assets/img/mavi-takim-1200.jpg" data-lightbox="9" data-desc="Açık mavi katlı tunik ve geniş paça pantolon" data-num="10" aria-label="Büyüt: Açık mavi katlı tunik ve geniş paça pantolon">
+            <picture><source type="image/webp" srcset="assets/img/mavi-takim-600.webp 600w, assets/img/mavi-takim-1200.webp 1200w" sizes="(min-width: 1024px) 32vw, 50vw"><img class="ph" src="assets/img/mavi-takim-1200.jpg" srcset="assets/img/mavi-takim-600.jpg 600w, assets/img/mavi-takim-1200.jpg 1200w" sizes="(min-width: 1024px) 32vw, 50vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Açık mavi katlı tunik ve geniş paça pantolon; arkada kahverengi aynı model askıda"></picture>
+            <span class="tile-zoom" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          </a>
+          <figcaption>
+            <span class="tile-num">10</span>
+            <span class="tile-desc">Açık mavi katlı tunik ve geniş paça pantolon</span>
+            <a class="tile-ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizdeki%2010%20numaral%C4%B1%20foto%C4%9Fraftaki%20%C3%BCr%C3%BCn%C3%BC%20sormak%20istiyorum%3A%20A%C3%A7%C4%B1k%20mavi%20katl%C4%B1%20tunik%20ve%20geni%C5%9F%20pa%C3%A7a%20pantolon." data-wa="10" target="_blank" rel="noopener" aria-label="WhatsApp’tan sor: Açık mavi katlı tunik ve geniş paça pantolon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span>Sor</span></a>
+          </figcaption>
+        </figure>
+        <figure class="tile t-wide t-flip" id="takimlar-askida" data-reveal style="--ar:1.250">
+          <a class="tile-media" href="assets/img/takimlar-askida-1200.jpg" data-lightbox="10" data-desc="Askıda mavi ve kahverengi tunik takımlar" data-num="11" aria-label="Büyüt: Askıda mavi ve kahverengi tunik takımlar">
+            <picture><source type="image/webp" srcset="assets/img/takimlar-askida-600.webp 600w, assets/img/takimlar-askida-1200.webp 1200w" sizes="(min-width: 1024px) 56vw, 100vw"><img class="ph" src="assets/img/takimlar-askida-1200.jpg" srcset="assets/img/takimlar-askida-600.jpg 600w, assets/img/takimlar-askida-1200.jpg 1200w" sizes="(min-width: 1024px) 56vw, 100vw" width="1200" height="960" loading="lazy" decoding="async" alt="Altın askılıkta açık mavi ve kahverengi tunik ve pantolon takımlar"></picture>
+            <span class="tile-zoom" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          </a>
+          <figcaption>
+            <span class="tile-num">11</span>
+            <span class="tile-desc">Askıda mavi ve kahverengi tunik takımlar</span>
+            <a class="tile-ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizdeki%2011%20numaral%C4%B1%20foto%C4%9Fraftaki%20%C3%BCr%C3%BCn%C3%BC%20sormak%20istiyorum%3A%20Ask%C4%B1da%20mavi%20ve%20kahverengi%20tunik%20tak%C4%B1mlar." data-wa="11" target="_blank" rel="noopener" aria-label="WhatsApp’tan sor: Askıda mavi ve kahverengi tunik takımlar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span>Sor</span></a>
+          </figcaption>
+        </figure>
+      <div class="coll-foot" data-reveal>
+      <p>Fiyat, beden ve renk seçeneklerini mağazaya sorabilirsiniz. Sipariş için Instagram’dan DM de gönderebilirsiniz.</p>
+      <a class="btn btn-line" href="https://ig.me/m/ayfa_moda_" target="_blank" rel="noopener">Instagram’dan DM gönder <svg class="i arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </section>
 
-  <section class="section rule" id="koleksiyon" aria-labelledby="koleksiyon-baslik">
-    <div class="wrap">
-      <div class="coll-head">
-        <h2 id="koleksiyon-baslik">Koleksiyon</h2>
-        <p>Mağazamızdan seçtiğimiz parçalar. Yeni gelenleri Instagram hesabımızda paylaşıyoruz.</p>
+  <section class="store" id="magaza" aria-labelledby="magaza-baslik">
+    <div class="store-in">
+      <div class="store-lead" data-reveal>
+        <img class="store-seal" src="assets/img/logo-ayfa-128.png" alt="" width="128" height="128" loading="lazy">
+        <h2 id="magaza-baslik">Fatih Çarşısı’ndaki mağazamız</h2>
+        <p>Kadın ve tesettür giyimde günlük parçalar ve davet kıyafetleri. Gelip deneyebilir ya da önce WhatsApp’tan sorabilirsiniz.</p>
       </div>
-      <div class="gallery">
-        <div class="row">
-          <figure style="--ar:0.75">
-            <img class="photo" src="assets/img/bordo-pliseli-takim-1200.jpg" srcset="assets/img/bordo-pliseli-takim-600.jpg 600w, assets/img/bordo-pliseli-takim-1200.jpg 1200w" sizes="(min-width: 900px) 33vw, 50vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Bordo gömlek ve pliseli etek takım">
-            <figcaption><a class="ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizde%20g%C3%B6rd%C3%BC%C4%9F%C3%BCm%20bordo%20g%C3%B6mlek%20ve%20pliseli%20etek%20tak%C4%B1m%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Bu ürünü WhatsApp’tan sorun: Bordo gömlek ve pliseli etek takım"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg>WhatsApp’tan sor</a></figcaption>
-          </figure>
-          <figure class="wide" style="--ar:1.25">
-            <img class="photo" src="assets/img/takimlar-askida-1200.jpg" srcset="assets/img/takimlar-askida-600.jpg 600w, assets/img/takimlar-askida-1200.jpg 1200w" sizes="(min-width: 900px) 33vw, 50vw" width="1200" height="960" loading="lazy" decoding="async" alt="Askıda açık mavi ve kahverengi tunik ve pantolon takımlar">
-            <figcaption><a class="ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizde%20g%C3%B6rd%C3%BC%C4%9F%C3%BCm%20a%C3%A7%C4%B1k%20mavi%20ve%20kahverengi%20tunik%20ve%20pantolon%20tak%C4%B1mlar%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Bu ürünü WhatsApp’tan sorun: Askıda açık mavi ve kahverengi tunik ve pantolon takımlar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg>WhatsApp’tan sor</a></figcaption>
-          </figure>
-          <figure style="--ar:0.75">
-            <img class="photo" src="assets/img/siyah-takim-1200.jpg" srcset="assets/img/siyah-takim-600.jpg 600w, assets/img/siyah-takim-1200.jpg 1200w" sizes="(min-width: 900px) 33vw, 50vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Siyah, kuşaklı gömlek ve pantolon takım">
-            <figcaption><a class="ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizde%20g%C3%B6rd%C3%BC%C4%9F%C3%BCm%20siyah%2C%20ku%C5%9Fakl%C4%B1%20g%C3%B6mlek%20ve%20pantolon%20tak%C4%B1m%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Bu ürünü WhatsApp’tan sorun: Siyah, kuşaklı gömlek ve pantolon takım"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg>WhatsApp’tan sor</a></figcaption>
-          </figure>
-        </div>
-        <div class="row">
-          <figure style="--ar:0.81">
-            <img class="photo" src="assets/img/cicekli-elbise-1200.jpg" srcset="assets/img/cicekli-elbise-600.jpg 600w, assets/img/cicekli-elbise-1200.jpg 1200w" sizes="(min-width: 900px) 33vw, 50vw" width="1200" height="1481" loading="lazy" decoding="async" alt="Çiçek desenli, kuşaklı uzun elbise">
-            <figcaption><a class="ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizde%20g%C3%B6rd%C3%BC%C4%9F%C3%BCm%20%C3%A7i%C3%A7ek%20desenli%2C%20ku%C5%9Fakl%C4%B1%20uzun%20elbise%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Bu ürünü WhatsApp’tan sorun: Çiçek desenli, kuşaklı uzun elbise"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg>WhatsApp’tan sor</a></figcaption>
-          </figure>
-          <figure style="--ar:0.805">
-            <img class="photo" src="assets/img/cicekli-elbiseler-askida-1200.jpg" srcset="assets/img/cicekli-elbiseler-askida-600.jpg 600w, assets/img/cicekli-elbiseler-askida-1200.jpg 1200w" sizes="(min-width: 900px) 33vw, 50vw" width="1200" height="1491" loading="lazy" decoding="async" alt="Askıda farklı renklerde çiçek desenli elbiseler">
-            <figcaption><a class="ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizde%20g%C3%B6rd%C3%BC%C4%9F%C3%BCm%20%C3%A7i%C3%A7ek%20desenli%20elbiseler%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Bu ürünü WhatsApp’tan sorun: Askıda farklı renklerde çiçek desenli elbiseler"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg>WhatsApp’tan sor</a></figcaption>
-          </figure>
-          <figure style="--ar:0.804">
-            <img class="photo" src="assets/img/yesil-cicekli-elbise-1200.jpg" srcset="assets/img/yesil-cicekli-elbise-600.jpg 600w, assets/img/yesil-cicekli-elbise-1200.jpg 1200w" sizes="(min-width: 900px) 33vw, 50vw" width="1200" height="1493" loading="lazy" decoding="async" alt="Yeşil çiçek desenli, kuşaklı uzun elbise">
-            <figcaption><a class="ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizde%20g%C3%B6rd%C3%BC%C4%9F%C3%BCm%20ye%C5%9Fil%20%C3%A7i%C3%A7ek%20desenli%2C%20ku%C5%9Fakl%C4%B1%20uzun%20elbise%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Bu ürünü WhatsApp’tan sorun: Yeşil çiçek desenli, kuşaklı uzun elbise"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg>WhatsApp’tan sor</a></figcaption>
-          </figure>
-          <figure style="--ar:0.754">
-            <img class="photo" src="assets/img/cizgili-elbise-1200.jpg" srcset="assets/img/cizgili-elbise-600.jpg 600w, assets/img/cizgili-elbise-1200.jpg 1200w" sizes="(min-width: 900px) 33vw, 50vw" width="1200" height="1592" loading="lazy" decoding="async" alt="Çizgili, kuşaklı uzun elbise">
-            <figcaption><a class="ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizde%20g%C3%B6rd%C3%BC%C4%9F%C3%BCm%20%C3%A7izgili%2C%20ku%C5%9Fakl%C4%B1%20uzun%20elbise%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Bu ürünü WhatsApp’tan sorun: Çizgili, kuşaklı uzun elbise"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg>WhatsApp’tan sor</a></figcaption>
-          </figure>
-        </div>
-        <div class="row">
-          <figure style="--ar:0.75">
-            <img class="photo" src="assets/img/mavi-takim-1200.jpg" srcset="assets/img/mavi-takim-600.jpg 600w, assets/img/mavi-takim-1200.jpg 1200w" sizes="(min-width: 900px) 33vw, 50vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Açık mavi katlı tunik ve geniş paça pantolon takım">
-            <figcaption><a class="ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizde%20g%C3%B6rd%C3%BC%C4%9F%C3%BCm%20a%C3%A7%C4%B1k%20mavi%20katl%C4%B1%20tunik%20ve%20geni%C5%9F%20pa%C3%A7a%20pantolon%20tak%C4%B1m%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Bu ürünü WhatsApp’tan sorun: Açık mavi katlı tunik ve geniş paça pantolon takım"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg>WhatsApp’tan sor</a></figcaption>
-          </figure>
-          <figure style="--ar:0.81">
-            <img class="photo" src="assets/img/pliseli-etekler-1200.jpg" srcset="assets/img/pliseli-etekler-600.jpg 600w, assets/img/pliseli-etekler-1200.jpg 1200w" sizes="(min-width: 900px) 33vw, 50vw" width="1200" height="1481" loading="lazy" decoding="async" alt="Farklı renklerde pliseli uzun etekler">
-            <figcaption><a class="ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizde%20g%C3%B6rd%C3%BC%C4%9F%C3%BCm%20pliseli%20uzun%20etekler%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Bu ürünü WhatsApp’tan sorun: Farklı renklerde pliseli uzun etekler"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg>WhatsApp’tan sor</a></figcaption>
-          </figure>
-          <figure class="wide" style="--ar:1.124">
-            <img class="photo" src="assets/img/pembe-gomlek-detay-1200.jpg" srcset="assets/img/pembe-gomlek-detay-600.jpg 600w, assets/img/pembe-gomlek-detay-1200.jpg 1200w" sizes="(min-width: 900px) 33vw, 50vw" width="1200" height="1068" loading="lazy" decoding="async" alt="Pembe fırfırlı gömleğin yakın plan detayları">
-            <figcaption><a class="ask" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizde%20g%C3%B6rd%C3%BC%C4%9F%C3%BCm%20pembe%20f%C4%B1rf%C4%B1rl%C4%B1%20g%C3%B6mlek%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Bu ürünü WhatsApp’tan sorun: Pembe fırfırlı gömleğin yakın plan detayları"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg>WhatsApp’tan sor</a></figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="coll-foot">
-        <p>Sipariş için Instagram’dan DM gönderebilir ya da WhatsApp’tan yazabilirsiniz.</p>
-        <a class="btn btn-line" href="https://ig.me/m/ayfa_moda_" target="_blank" rel="noopener">Instagram’dan DM gönderin</a>
-        <a class="link" href="https://www.instagram.com/ayfa_moda_/" target="_blank" rel="noopener">@ayfa_moda_ profilini görün</a>
+      <dl class="store-facts">
+        <div data-reveal style="--i:0"><dt>Ne bulursunuz</dt><dd>Kadın giyim ve tesettür giyim; günlük kombinler ve özel davetler</dd></div>
+        <div data-reveal style="--i:1"><dt>Nerede</dt><dd>Yayla Mah., Fatih Çarşısı No: 5, iç kapı 35 · Merkez / Isparta</dd></div>
+        <div data-reveal style="--i:2"><dt>Sipariş</dt><dd>Mağazada, WhatsApp’tan veya Instagram DM ile</dd></div>
+        <div data-reveal style="--i:3"><dt>Ödeme</dt><dd>Kredi kartı, banka kartı ve NFC ile mobil ödeme</dd></div>
+      </dl>
+      <div class="store-actions" data-reveal>
+        <a class="btn btn-light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ayfa%20Moda%20Isparta&amp;destination_place_id=ChIJ0d72uVm1xRQRh6SxBXb6L2Y" target="_blank" rel="noopener">Yol tarifi al <svg class="i arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="ulink" href="https://www.instagram.com/ayfa_moda_/" target="_blank" rel="noopener">Instagram’da @ayfa_moda_</a>
       </div>
     </div>
   </section>
 
-  <section class="section reviews" id="yorumlar" aria-labelledby="yorumlar-baslik">
-    <div class="wrap">
-      <div class="score">
-        <h2 id="yorumlar-baslik" class="sr-only">Müşteri yorumları</h2>
-        <p class="score-num">5,0</p>
-        <div class="stars" role="img" aria-label="5 üzerinden 5 yıldız">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
-        </div>
-        <p>Google Haritalar’da 12 yorumun ortalaması</p>
-        <a class="link" href="https://maps.app.goo.gl/CuXjT99xiV7C2sVJ7" target="_blank" rel="noopener">Yorumları Google’da okuyun</a>
+  <section class="reviews" id="yorumlar" aria-labelledby="yorumlar-baslik">
+    <div class="reviews-head" data-reveal>
+      <h2 id="yorumlar-baslik">Müşterilerimiz ne diyor</h2>
+      <p class="score">
+        <span class="score-num">5,0</span>
+        <span class="stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 120 22" aria-hidden="true"><g fill="currentColor"><path id="st" d="M11 1.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L11 16.4l-5.9 3.1 1.2-6.5L1.5 8.4l6.6-.9z"/><use href="#st" x="24"/><use href="#st" x="48"/><use href="#st" x="72"/><use href="#st" x="96"/></g></svg></span>
+        <span class="score-note">Google Haritalar, 12 yorum <small>(27 Kasım 2026 itibarıyla)</small></span>
+      </p>
+      <a class="ulink" href="https://maps.app.goo.gl/CuXjT99xiV7C2sVJ7" target="_blank" rel="noopener">Yorumları Google’da okuyun</a>
+    </div>
+    <ul class="quotes">
+      <li data-reveal style="--i:0">
+        <blockquote><p>yeni acilmis bir butik urunler cok guzel fiyatlar da uygun satici gayet ilgili ve kibar herkese tavsiye ederim</p></blockquote>
+        <p class="cite">Google yorumu · 29 Ağustos 2025</p>
+      </li>
+      <li data-reveal style="--i:1">
+        <blockquote><p>İsparta'da tesettür giyimde yeni durağımız oldu.</p></blockquote>
+        <p class="cite">Google yorumu · 29 Ağustos 2025</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="visit" id="ziyaret" aria-labelledby="ziyaret-baslik">
+    <div class="visit-addr" data-reveal>
+      <h2 id="ziyaret-baslik">Ziyaret</h2>
+      <address>
+        Yayla Mahallesi, 1612. Sokak<br>
+        Fatih Çarşısı No: 5, <span class="door">İç Kapı 35</span><br>
+        32000 Merkez / Isparta
+      </address>
+      <div class="visit-actions">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ayfa%20Moda%20Isparta&amp;destination_place_id=ChIJ0d72uVm1xRQRh6SxBXb6L2Y" target="_blank" rel="noopener">Yol tarifi al <svg class="i arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="ulink" href="https://maps.app.goo.gl/CuXjT99xiV7C2sVJ7" target="_blank" rel="noopener">Google Haritalar’da aç</a>
       </div>
-      <ul class="quotes">
-        <li>
-          <blockquote><p>yeni acilmis bir butik urunler cok guzel fiyatlar da uygun satici gayet ilgili ve kibar herkese tavsiye ederim</p></blockquote>
-          <cite>Google yorumu, 29 Ağustos 2025</cite>
-        </li>
-        <li>
-          <blockquote><p>İsparta'da tesettür giyimde yeni durağımız oldu.</p></blockquote>
-          <cite>Google yorumu, 29 Ağustos 2025</cite>
-        </li>
+    </div>
+    <div class="visit-hours" data-reveal style="--i:1">
+      <h3>Çalışma saatleri</h3>
+      <table class="hours" id="saatler">
+        <caption class="sr-only">Haftalık çalışma saatleri</caption>
+        <tbody>
+          <tr data-day="1"><th scope="row">Pazartesi</th><td>09:00–20:00</td></tr>
+          <tr data-day="2"><th scope="row">Salı</th><td>09:00–20:00</td></tr>
+          <tr data-day="3"><th scope="row">Çarşamba</th><td>09:00–20:00</td></tr>
+          <tr data-day="4"><th scope="row">Perşembe</th><td>09:00–20:00</td></tr>
+          <tr data-day="5"><th scope="row">Cuma</th><td>09:00–20:00</td></tr>
+          <tr data-day="6"><th scope="row">Cumartesi</th><td>09:00–20:00</td></tr>
+          <tr data-day="0"><th scope="row">Pazar</th><td>12:00–20:00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="visit-contact" data-reveal style="--i:2">
+      <h3>İletişim</h3>
+      <ul class="contact">
+        <li><span>Telefon</span><a href="tel:+905050767076">+90 505 076 70 76</a></li>
+        <li><span>WhatsApp</span><a href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener">0505 076 70 76</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/ayfa_moda_/" target="_blank" rel="noopener">@ayfa_moda_ <small>Sipariş için DM</small></a></li>
+        <li><span>E-posta</span><a href="mailto:moda.ayfa@gmail.com">moda.ayfa@gmail.com</a></li>
+        <li><span>Facebook</span><a href="https://www.facebook.com/share/1b5wi8FSQ7/" target="_blank" rel="noopener">Ayfa Modaa</a></li>
       </ul>
-    </div>
-  </section>
-
-  <section class="section" id="ziyaret" aria-labelledby="ziyaret-baslik">
-    <div class="wrap">
-      <h2 class="visit-head" id="ziyaret-baslik">Fatih Çarşısı’nda, iç kapı 35</h2>
-      <div class="visit-grid">
-        <div class="plate">
-          <span class="plate-label">İç Kapı No</span>
-          <span class="plate-num" aria-hidden="true">35</span>
-          <address>
-            Yayla Mahallesi, 1612. Sokak<br>
-            Fatih Çarşısı No: 5, İç Kapı No: 35<br>
-            32000 Merkez / Isparta
-          </address>
-          <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ayfa%20Moda%20Isparta&amp;destination_place_id=ChIJ0d72uVm1xRQRh6SxBXb6L2Y" target="_blank" rel="noopener">Yol tarifi alın</a>
-        </div>
-
-        <div class="block">
-          <h3>Çalışma saatleri</h3>
-          <table class="hours" id="saatler">
-            <tbody>
-              <tr data-day="1"><th scope="row">Pazartesi</th><td>09:00–20:00</td></tr>
-              <tr data-day="2"><th scope="row">Salı</th><td>09:00–20:00</td></tr>
-              <tr data-day="3"><th scope="row">Çarşamba</th><td>09:00–20:00</td></tr>
-              <tr data-day="4"><th scope="row">Perşembe</th><td>09:00–20:00</td></tr>
-              <tr data-day="5"><th scope="row">Cuma</th><td>09:00–20:00</td></tr>
-              <tr data-day="6"><th scope="row">Cumartesi</th><td>09:00–20:00</td></tr>
-              <tr data-day="0"><th scope="row">Pazar</th><td>12:00–20:00</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="block contact">
-          <h3>İletişim</h3>
-          <dl>
-            <div>
-              <dt>Telefon ve WhatsApp</dt>
-              <dd><a class="tel" href="tel:+905050767076">+90 505 076 70 76</a></dd>
-            </div>
-            <div>
-              <dt>Instagram</dt>
-              <dd><a class="link" href="https://www.instagram.com/ayfa_moda_/" target="_blank" rel="noopener">@ayfa_moda_</a><small>Sipariş için DM</small></dd>
-            </div>
-            <div>
-              <dt>E-posta</dt>
-              <dd><a class="link" href="mailto:moda.ayfa@gmail.com">moda.ayfa@gmail.com</a></dd>
-            </div>
-            <div>
-              <dt>Facebook</dt>
-              <dd><a class="link" href="https://www.facebook.com/share/1b5wi8FSQ7/" target="_blank" rel="noopener">Ayfa Modaa</a></dd>
-            </div>
-            <div>
-              <dt>Ödeme</dt>
-              <dd>Kredi kartı, banka kartı, NFC</dd>
-            </div>
-          </dl>
-          <div class="contact-actions">
-            <a class="btn" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener">WhatsApp’tan yazın</a>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <span class="brand"><img src="assets/img/logo.png" alt="" width="52" height="52">Ayfa Moda</span>
-    <span>Fatih Çarşısı No: 5, İç Kapı No: 35 · Yayla Mah. · Merkez / Isparta</span>
-    <span><a href="https://www.instagram.com/ayfa_moda_/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1b5wi8FSQ7/" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:moda.ayfa@gmail.com">moda.ayfa@gmail.com</a> · © <span id="yil">2026</span></span>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="assets/img/logo-ayfa-128.png" alt="" width="128" height="128" loading="lazy">
+      <p><strong>Ayfa Moda</strong><br>Kadın ve tesettür giyim · Isparta</p>
+    </div>
+    <p class="foot-addr">Fatih Çarşısı No: 5, İç Kapı 35<br>Yayla Mah. · Merkez / Isparta<br>Pzt–Cmt 09:00–20:00 · Paz 12:00–20:00</p>
+    <ul class="foot-links">
+      <li><a href="tel:+905050767076">+90 505 076 70 76</a></li>
+      <li><a href="mailto:moda.ayfa@gmail.com">moda.ayfa@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/ayfa_moda_/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.facebook.com/share/1b5wi8FSQ7/" target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+    <p class="foot-copy">© <span id="yil">2026</span> Ayfa Moda</p>
   </div>
 </footer>
 
 <nav class="dock" aria-label="Hızlı iletişim">
-  <a href="tel:+905050767076">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.5a10 10 0 0 0 6.5 6.5L16 14l4 1.5V19a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>
-    Ara
-  </a>
-  <a class="primary" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg>
-    WhatsApp
-  </a>
-  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ayfa%20Moda%20Isparta&amp;destination_place_id=ChIJ0d72uVm1xRQRh6SxBXb6L2Y" target="_blank" rel="noopener">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
-    Yol tarifi
-  </a>
+  <a href="tel:+905050767076"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.5a10 10 0 0 0 6.5 6.5L16 14l4 1.5V19a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>Ara</a>
+  <a class="primary" href="https://wa.me/905050767076?text=Merhaba%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>WhatsApp</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ayfa%20Moda%20Isparta&amp;destination_place_id=ChIJ0d72uVm1xRQRh6SxBXb6L2Y" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Yol tarifi</a>
 </nav>
-</div>
 
-<script>
-(function () {
-  // Kaynak dosyadaki saatler: Pzt–Cmt 09:00–20:00, Paz 12:00–20:00 (Europe/Istanbul)
-  var HOURS = { 0: [12, 20], 1: [9, 20], 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], 6: [9, 20] };
-  var OPEN_SUFFIX = { 9: "09:00’da", 12: "12:00’de" };
-  try {
-    var parts = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Europe/Istanbul", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-    }).formatToParts(new Date());
-    var get = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; };
-    var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
-    var mins = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
-    if (day < 0 || isNaN(mins)) return;
-
-    var row = document.querySelector('#saatler tr[data-day="' + day + '"]');
-    if (row) row.setAttribute("aria-current", "date");
-
-    var h = HOURS[day], text, open = false;
-    if (mins >= h[0] * 60 && mins < h[1] * 60) {
-      open = true; text = "Şu an açık · bugün 20:00’ye kadar";
-    } else if (mins < h[0] * 60) {
-      text = "Şu an kapalı · bugün " + OPEN_SUFFIX[h[0]] + " açılıyor";
-    } else {
-      var next = HOURS[(day + 1) % 7][0];
-      text = "Şu an kapalı · yarın " + OPEN_SUFFIX[next] + " açılıyor";
-    }
-    var el = document.getElementById("durum");
-    el.setAttribute("data-open", String(open));
-    document.getElementById("durum-metin").textContent = text;
-    document.getElementById("yil").textContent = new Date().getFullYear();
-  } catch (e) { /* statik saat metni kalır */ }
-})();
-</script>
+<dialog class="lb" id="lb" aria-labelledby="lb-desc">
+  <div class="lb-frame">
+    <div class="lb-stage">
+      <img class="lb-img" id="lb-img" alt="">
+    </div>
+    <div class="lb-bar">
+      <p class="lb-info"><span class="lb-num" id="lb-num"></span> <span id="lb-desc"></span></p>
+      <a class="btn lb-ask" id="lb-ask" href="https://wa.me/905050767076" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.6c0 2.9 2.5 5.4 5.4 5.4l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg> Bu ürünü WhatsApp’tan sor</a>
+      <div class="lb-nav">
+        <button type="button" class="lb-btn" data-lb="prev" aria-label="Önceki fotoğraf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <span class="lb-count" id="lb-count" aria-live="polite"></span>
+        <button type="button" class="lb-btn" data-lb="next" aria-label="Sonraki fotoğraf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <button type="button" class="lb-btn lb-close" data-lb="close" aria-label="Kapat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</dialog>
 </body>
 </html>
