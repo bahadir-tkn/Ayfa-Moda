@@ -71,6 +71,11 @@
   var top = doc.getElementById("ust");
   var visit = doc.getElementById("ziyaret");
 
+  // Sayfa, pencere yerine <main> içinde kayar: telefonda adres çubuğu gizlenip açılmaz,
+  // böylece tam ekran askılık aşağı yukarı zıplamaz.
+  var sc = doc.getElementById("sayfa");
+  function Y() { return sc.scrollTop; }
+  function offTop(el) { return el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop; }
   var maxX = 0, railTop = 0, railLen = 0, x = 0, lastX = 0, vh = 0, vw = 0, visitTop = Infinity, topH = 64, curNo = "";
   // Destekleyen tarayıcılarda (Chrome, Edge, Android) askı, kaydırmaya bağlı CSS animasyonuyla
   // doğrudan ekran kartında kayar; ana iş parçacığı meşgulken bile takılmaz.
@@ -84,18 +89,18 @@
     maxX = Math.max(0, track.scrollWidth - vw);
     track.style.setProperty("--max-x", maxX + "px");
     rail.style.height = (vh + maxX) + "px";
-    railTop = rail.getBoundingClientRect().top + win.scrollY;
+    railTop = offTop(rail);
     railLen = maxX;
     hangs.forEach(function (h) { h._cx = h.offsetLeft + h.offsetWidth / 2; h._w = h.offsetWidth; });
     swings.forEach(function (sw) { sw.cx = sw.host.offsetLeft + sw.host.offsetWidth / 2; sw.w = sw.host.offsetWidth + 200; });
-    if (visit) visitTop = visit.getBoundingClientRect().top + win.scrollY;
+    if (visit) visitTop = offTop(visit);
     topH = top.offsetHeight;
     render();
   }
 
   function progress() {
     if (!railLen) return 0;
-    return Math.min(1, Math.max(0, (win.scrollY - railTop) / railLen));
+    return Math.min(1, Math.max(0, (Y() - railTop) / railLen));
   }
 
   function render() {
@@ -114,12 +119,12 @@
     var no = hangs[best].getAttribute("data-no");
     if (curEl && no !== curNo) { curNo = no; curEl.textContent = no; }
     // Açık zemindeki bölüme gelince üst şerit koyu yazıya döner
-    top.classList.toggle("on-light", win.scrollY + topH > visitTop);
+    top.classList.toggle("on-light", Y() + topH > visitTop);
   }
 
   function railScrollTo(px, smooth) {
     var y = railTop + Math.min(maxX, Math.max(0, px));
-    win.scrollTo({ top: y, behavior: smooth && !reduce.matches ? "smooth" : "instant" });
+    sc.scrollTo({ top: y, behavior: smooth && !reduce.matches ? "smooth" : "instant" });
   }
   function centerOn(el, smooth) {
     var left = 0, n = el;
@@ -129,13 +134,13 @@
 
   // Yatay tekerlek / dokunmatik yüzey: yatay hareketi askıda ilerlemeye çevir
   function pinned() {
-    var y = win.scrollY;
+    var y = Y();
     return y >= railTop - 2 && y <= railTop + railLen + 2;
   }
   stage.addEventListener("wheel", function (e) {
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && pinned()) {
       e.preventDefault();
-      win.scrollBy(0, e.deltaX);
+      sc.scrollBy({ top: e.deltaX, behavior: "instant" });
     }
   }, { passive: false });
 
@@ -145,7 +150,7 @@
     if (e.touches.length !== 1) return;
     cancelAnimationFrame(glide);
     var t = e.touches[0];
-    tStart = { x: t.clientX, y: t.clientY }; axis = null; tLast = t.clientX; tY0 = win.scrollY; vel = 0; tTime = performance.now();
+    tStart = { x: t.clientX, y: t.clientY }; axis = null; tLast = t.clientX; tY0 = Y(); vel = 0; tTime = performance.now();
   }, { passive: true });
   stage.addEventListener("touchmove", function (e) {
     if (!tStart) return;
@@ -156,7 +161,7 @@
       var now = performance.now(), step = t.clientX - tLast;
       vel = 0.8 * (step / Math.max(1, now - tTime)) + 0.2 * vel;
       tLast = t.clientX; tTime = now;
-      win.scrollTo(0, tY0 - dx * 1.15);
+      sc.scrollTo({ top: tY0 - dx * 1.15, behavior: "instant" });
     }
   }, { passive: false });
   stage.addEventListener("touchend", function () {
@@ -164,7 +169,7 @@
       var v = -vel * 16 * 1.15;
       (function step() {
         v *= 0.95;
-        win.scrollBy(0, v);
+        sc.scrollBy({ top: v, behavior: "instant" });
         if (Math.abs(v) > 0.5) glide = requestAnimationFrame(step);
       })();
     }
@@ -182,7 +187,7 @@
     if (lb && lb.open) return;
     if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && pinned()) {
       e.preventDefault();
-      win.scrollBy({ top: (e.key === "ArrowRight" ? 1 : -1) * win.innerWidth * 0.6, behavior: reduce.matches ? "auto" : "smooth" });
+      sc.scrollBy({ top: (e.key === "ArrowRight" ? 1 : -1) * win.innerWidth * 0.6, behavior: reduce.matches ? "auto" : "smooth" });
     }
   });
 
@@ -256,7 +261,10 @@
   }
 
   var ticking = false;
-  win.addEventListener("scroll", function () {
+  // Sabit üst şeridin üzerindeki tekerlek hareketi de sayfayı kaydırsın
+  top.addEventListener("wheel", function (e) { e.preventDefault(); sc.scrollBy({ top: e.deltaY || e.deltaX, behavior: "instant" }); }, { passive: false });
+  sc.focus({ preventScroll: true });   // klavyeyle (boşluk, Page Down) kaydırma hemen çalışsın
+  sc.addEventListener("scroll", function () {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () { ticking = false; render(); kick(); });
@@ -269,7 +277,7 @@
     if (win.innerWidth === vw && "ontouchstart" in win) return;
     clearTimeout(rt); rt = setTimeout(measure, 120);
   });
-  win.addEventListener("load", measure);
+  win.addEventListener("load", function () { measure(); if (location.hash) goHash(false); });
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measure);
   measure();
 
@@ -311,7 +319,7 @@
   doc.querySelectorAll("[data-open]").forEach(function (b) {
     b.addEventListener("click", function () {
       opener = b; show(+b.getAttribute("data-open"));
-      lb.showModal(); root.style.overflow = "hidden";
+      lb.showModal(); sc.style.overflow = "hidden";
     });
   });
   lb.querySelector(".lb-prev").addEventListener("click", function () { show(cur - 1); });
@@ -323,7 +331,7 @@
     if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
   });
   lb.addEventListener("close", function () {
-    root.style.overflow = "";
+    sc.style.overflow = "";
     // Kapanınca askı, son bakılan parçaya gelsin
     var el = doc.getElementById(items[cur].id);
     if (el) centerOn(el, false);
