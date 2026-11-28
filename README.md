@@ -6,14 +6,20 @@ Derleme adımı yok. Statik HTML, CSS ve JavaScript; tüm yollar göreli olduğu
 
 ```
 index.html          sayfa (içerik + JSON-LD)
-assets/css/site.css stiller ve hareket sistemi
-assets/js/site.js   menü, büyük görsel penceresi, açık/kapalı durumu, parallax, görünürlük animasyonları
+assets/css/site.css stiller ("Askılık" sahnesi, etiketler, Kapı 35 bölümü)
+assets/js/site.js   askılık (dikey kaydırma -> yatay ilerleme), askı sallanması, büyük görsel penceresi, açık/kapalı durumu
 assets/img/         logo, ürün fotoğrafları (600/1200 px JPEG + WebP)
-assets/fonts/       Bodoni Moda + Jost (OFL)
+assets/fonts/       Bodoni Moda (düz + italik) + Hanken Grotesk (OFL)
 VARLIKLAR.md        her görselin kaynağı, doğrulama durumu ve eksik varlıklar
 ```
 
 Yerelde denemek için: `python3 -m http.server` ve tarayıcıda `http://localhost:8000/`. (Dosyayı doğrudan `file://` ile açınca yazı tipleri tarayıcı kuralı yüzünden yüklenmez.)
+
+## Tasarım fikri: "Askılık"
+
+Sayfa, mağazadaki altın bir askılığın önünde yürümek gibi kurgulandı. Dikey kaydırma (fare tekerleği, dokunmatik yüzeyde yatay kaydırma, telefonda parmakla iki yöne kaydırma, klavyede ok tuşları) askı borusu boyunca yatay ilerletir. Her fotoğraf mandallı bir askıda asılı; yanındaki karton etikette fotoğraf numarası, kısa tarif ve WhatsApp'tan sorma düğmesi var. Askılar kaydırma hızına göre hafifçe sallanır (hareket azaltma tercihinde sallanma kapanır). Askının sonunda mağazanın kapısı: "İç kapı 35" bölümünde adres, canlı açık/kapalı durumu, saatler ve iletişim.
+
+JavaScript kapalıysa askılık normal yatay kaydırılabilir bir şerit olarak çalışır.
 
 ## İçerik kaynağı
 
