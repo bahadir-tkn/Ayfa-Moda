@@ -19,13 +19,13 @@ Yerelde denemek için: `python3 -m http.server` ve tarayıcıda `http://localhos
 
 İşletme bilgileri "Ayfa Moda Kaynak Dosyası"ndan (27.11.2026) ve kullanıcının paylaştığı Instagram ekran görüntüsünden alınmıştır: telefon / WhatsApp, adres (Merkez / Isparta olarak düzeltilmiş), çalışma saatleri, Instagram, Facebook, e-posta, Google puanı (5,0, 12 yorum, 27.11.2026 itibarıyla), iki müşteri yorumu (birebir) ve ödeme yöntemleri. Fiyat, ürün adı, beden, stok, kargo veya kuruluş yılı gibi kaynakta olmayan bilgi eklenmemiştir.
 
-**Logo ve fotoğraflar** proje sahibi tarafından yüklenmiştir; işletme onayı ve kullanım izni henüz teyit edilmemiştir. Ayrıntı ve eksik liste: [VARLIKLAR.md](VARLIKLAR.md). Bu teyit gelmeden site yayına hazır değildir.
+**Logo ve fotoğraflar** proje sahibi tarafından yüklenmiş, sitede kullanımları için 28 Kasım 2026'da onay verilmiştir. Ayrıntı ve kalan eksikler: [VARLIKLAR.md](VARLIKLAR.md).
 
 Çalışma saatleri üç yerde aynı tutulmalıdır: `index.html` içindeki tablo ve JSON-LD, `assets/js/site.js` içindeki `HOURS`.
 
 ## Yayına almadan önce
 
-- [ ] Logo ve fotoğrafların işletme onayı ve kullanım izni (VARLIKLAR.md)
+- [x] Logo ve fotoğrafların kullanım onayı (28.11.2026)
 - [ ] Yayın adresi: `index.html` başındaki yorumdaki canonical, og:url ve og:image satırlarını gerçek adresle açın
 - [ ] Gerçek kategoriler gelirse koleksiyona filtre ekleme
 - [ ] Satış modeli, kargo, iade ve değişim koşulları
