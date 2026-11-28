@@ -114,7 +114,8 @@ ul { padding: 0; list-style: none; }
 /* ---------- Askılık sahnesi ---------- */
 .rail { position: relative; }
 .stage {
-  position: relative; height: 100vh; height: 100svh; overflow: hidden;
+  /* lvh: adres çubuğu açılıp kapansa da yükseklik sabit kalır, sayfa zıplamaz */
+  position: relative; height: 100vh; height: 100lvh; overflow: hidden;
   background:
     radial-gradient(120% 70% at 50% -10%, rgba(255, 214, 170, .10), transparent 60%),
     repeating-linear-gradient(90deg, rgba(255,255,255,.022) 0 1px, transparent 1px 34px),
@@ -142,7 +143,7 @@ ul { padding: 0; list-style: none; }
 .bar::after { right: 0; }
 
 .floor {
-  position: absolute; inset: auto 0 0; height: clamp(44px, 8svh, 72px);
+  position: absolute; inset: auto 0 calc(100lvh - 100svh); height: clamp(44px, 8svh, 72px);
   display: flex; align-items: center; gap: 16px; padding: 0 max(16px, 3vw);
   background: linear-gradient(180deg, rgba(0,0,0,0), rgba(20, 6, 12, .45));
   font-size: .85rem; color: var(--on-wall-2); font-variant-numeric: tabular-nums;
@@ -150,7 +151,7 @@ ul { padding: 0; list-style: none; }
 .floor-no { min-width: 4.2em; }
 .floor-no [data-cur] { color: var(--on-wall); font-weight: 600; }
 .floor-line { flex: 1; height: 2px; background: rgba(246,239,227,.16); border-radius: 2px; overflow: hidden; }
-.floor-fill { display: block; height: 100%; width: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.floor-fill { display: block; height: 100%; width: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
 .no-js .floor { display: none; }
 
 /* ---------- Asılı parça ---------- */
@@ -160,13 +161,13 @@ ul { padding: 0; list-style: none; }
   padding-top: calc(var(--hook) - 4px);
 }
 .hang::before { /* duvardaki ışık havuzu */
-  content: ""; position: absolute; z-index: -1; left: 50%; top: calc(var(--rail-y) * -1); width: 190%; height: 120%;
-  transform: translateX(-56%); pointer-events: none;
+  content: ""; position: absolute; z-index: -1; left: 50%; top: -20px; width: 150%; height: 100%;
+  transform: translateX(-50%); pointer-events: none;
   background: radial-gradient(48% 52% at 50% 46%, rgba(255, 220, 178, .13), transparent 70%);
 }
-.swing { position: relative; transform-origin: 50% 0; transform: rotate(var(--a, 0deg)); }
+.swing { position: relative; transform-origin: 50% 0; will-change: transform; }
 .hanger { position: absolute; left: 50%; top: calc((var(--hook) - 4px) * -1); width: 72%; height: var(--hook); transform: translateX(-50%); pointer-events: none; }
-.hook { position: absolute; left: 50%; top: -12px; width: 34px; height: 44px; transform: translateX(-50%); fill: none; stroke: var(--gold); stroke-width: 3.2; stroke-linecap: round; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+.hook { position: absolute; left: 50%; top: -12px; width: 34px; height: 44px; transform: translateX(-50%); fill: none; stroke: var(--gold); stroke-width: 3.2; stroke-linecap: round; }
 .hbar { position: absolute; left: 0; right: 0; top: 28px; height: 5px; border-radius: 3px; background: linear-gradient(180deg, #F0DD9C, var(--gold) 50%, #8A7228); box-shadow: 0 3px 5px rgba(0,0,0,.35); }
 .clip { position: absolute; top: 30px; width: 14px; height: 22px; border-radius: 2px 2px 4px 4px; background: linear-gradient(90deg, #8A7228, #E9D592 45%, #A38A35); box-shadow: 0 2px 3px rgba(0,0,0,.35); }
 .clip.l { left: 6%; }
@@ -185,7 +186,7 @@ ul { padding: 0; list-style: none; }
 .tagw {
   position: absolute; z-index: 2; right: calc(var(--tagout) * -1); top: 20%;
   width: clamp(118px, 12vw, 150px); padding-top: 22px;
-  transform-origin: 50% 0; transform: rotate(var(--t, 0deg));
+  transform-origin: 50% 0; will-change: transform;
 }
 .tagw::before { /* ip */
   content: ""; position: absolute; z-index: 1; left: 50%; top: 0; width: 2px; height: 38px; margin-left: -1px;
@@ -195,8 +196,8 @@ ul { padding: 0; list-style: none; }
   position: relative; padding: 30px 14px 14px; background: var(--tag); color: var(--ink);
   clip-path: polygon(22% 0, 78% 0, 100% 13%, 100% 100%, 0 100%, 0 13%);
 }
-.tagw::after { /* kartonun gölgesi */
-  content: ""; position: absolute; z-index: -1; inset: 34px 6px -8px; background: rgba(0,0,0,.35); filter: blur(10px);
+.tagw::after { /* kartonun gölgesi (filtresiz, kaydırırken ucuz) */
+  content: ""; position: absolute; z-index: -1; inset: 30px -10px -18px; background: radial-gradient(closest-side, rgba(0,0,0,.38), transparent);
 }
 .tag::before { /* delik */
   content: ""; position: absolute; left: 50%; top: 10px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
@@ -224,13 +225,14 @@ ul { padding: 0; list-style: none; }
   width: min(88vw, 700px); margin-left: max(16px, 5vw); margin-right: clamp(26px, 4vw, 64px); padding-top: 0;
   display: flex; flex-direction: column; min-height: calc(100svh - var(--rail-y) - 80px);
 }
-.sign { position: relative; padding-top: clamp(28px, 6svh, 64px); transform-origin: 30% calc(var(--rail-y) * -1); transform: rotate(var(--a, 0deg)); }
+.sign { position: relative; padding-top: clamp(28px, 6svh, 64px); transform-origin: 30% 0; will-change: transform; }
 .chain { position: absolute; top: 0; height: clamp(28px, 6svh, 64px); width: 0; border-left: 2px dotted var(--gold); }
 .chain.l { left: 12%; }
 .chain.r { left: 62%; }
 .mark {
-  font-family: var(--serif); font-style: italic; font-weight: 400;
-  font-size: clamp(4.6rem, min(18vw, 24svh), 13.5rem); line-height: .82; letter-spacing: -.03em;
+  /* Düşük optik boyut: Bodoni'nin kılcal çizgileri büyük puntoda kaybolmasın (A ve M tam görünsün) */
+  font-family: var(--serif); font-style: italic; font-weight: 500; font-variation-settings: "opsz" 11;
+  font-size: clamp(4.4rem, min(15vw, 22svh), 11.5rem); line-height: .82; letter-spacing: -.03em;
   color: var(--gold-hi);
 }
 .mark-a, .mark-b { display: block; }
@@ -263,7 +265,7 @@ ul { padding: 0; list-style: none; }
   position: relative; width: min(82vw, 420px); padding: 58px clamp(22px, 3vw, 36px) clamp(24px, 3vw, 34px);
   background: var(--tag); color: var(--ink);
   clip-path: polygon(16% 0, 84% 0, 100% 9%, 100% 100%, 0 100%, 0 9%);
-  transform-origin: 50% -40px; transform: rotate(var(--a, 0deg));
+  transform-origin: 50% -40px; will-change: transform;
 }
 .bigtag::before { content: ""; position: absolute; left: 50%; top: 18px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--wall-2); box-shadow: inset 0 1px 3px rgba(0,0,0,.4); }
 .how::before { content: ""; position: absolute; z-index: 1; left: calc(min(82vw, 420px) / 2 - 1px); top: 0; width: 2px; height: calc(clamp(26px, 5svh, 60px) + 26px); background: rgba(246,239,227,.55); }
@@ -396,3 +398,10 @@ ul { padding: 0; list-style: none; }
   .bigtag p { margin-top: 8px; font-size: .88rem; }
   .bigtag-actions { margin-top: 12px; }
 }
+
+/* ---------- Kaydırmaya bağlı animasyon (ekran kartında çalışır) ---------- */
+@keyframes rail-slide { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(var(--max-x, 0px) * -1), 0, 0); } }
+@keyframes rail-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.scroll-tl .rail { view-timeline: --rail block; }
+.scroll-tl .track { animation: rail-slide linear both; animation-timeline: --rail; animation-range: contain 0% contain 100%; }
+.scroll-tl .floor-fill { animation: rail-fill linear both; animation-timeline: --rail; animation-range: contain 0% contain 100%; }
