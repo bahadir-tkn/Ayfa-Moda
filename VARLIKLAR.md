@@ -2,7 +2,7 @@
 
 Son kontrol: 28 Kasım 2026. Bu liste, sitede kullanılan her görselin nereden geldiğini ve doğrulama durumunu kaydeder.
 
-**Durum özeti:** Logo ve 11 ürün fotoğrafının tamamı proje sahibi tarafından 27 Kasım 2026'da bu projeye yüklendi. İşletmenin (Ayfa Moda) bu dosyaları kendisinin verdiği, fotoğrafların işletmeye ait olduğu ve web sitesinde kullanım izni bulunduğu **henüz yazılı olarak teyit edilmedi**. Bu nedenle site yayına hazır kabul edilmemelidir.
+**Durum özeti:** Logo ve 11 ürün fotoğrafının tamamı proje sahibi Bahadır tarafından 27 Kasım 2026'da bu projeye yüklendi. Bahadır, 28 Kasım 2026'da logo ve fotoğrafların sitede kullanımı için **onay verildiğini** bildirdi. Onay proje sahibinin beyanıdır; işletmeden yazılı belge dosyada yok.
 
 ## Doğrulama adımları ve sonuçları
 
@@ -16,16 +16,16 @@ Son kontrol: 28 Kasım 2026. Bu liste, sitede kullanılan her görselin nereden 
 
 | Dosya | Kaynak | Durum |
 | :--- | :--- | :--- |
-| `assets/img/logo-ayfa.png` (564 px, şeffaf) | Kullanıcının yüklediği orijinal JPEG'den beyaz zemin şeffaflığa çevrildi. Harfler, oran ve renk değiştirilmedi; yeniden çizilmedi. | Instagram profil fotoğrafıyla görsel olarak eşleşiyor. İşletmeden vektör (SVG/PDF) veya yüksek çözünürlüklü orijinal **bekleniyor**. |
+| `assets/img/logo-ayfa.png` (564 px, şeffaf) | Kullanıcının yüklediği orijinal JPEG'den beyaz zemin şeffaflığa çevrildi. Harfler, oran ve renk değiştirilmedi; yeniden çizilmedi. | Kullanım onayı verildi (28.11.2026). Instagram profil fotoğrafıyla eşleşiyor. Vektör (SVG/PDF) veya yüksek çözünürlüklü orijinal hâlâ isteniyor. |
 | `logo-ayfa-128.png/.webp` | Yukarıdakinin küçültülmüşü; header, mağaza bandı, footer | Aynı |
 | `favicon-32.png`, `apple-touch-icon.png` | Logo, fildişi zemin üzerinde | Aynı |
-| `og-ayfa.jpg` (1200×630) | Logo + açılış fotoğrafı, paylaşım görseli | Fotoğraf onayına bağlı |
+| `og-ayfa.jpg` (1200×630) | Logo + açılış fotoğrafı, paylaşım görseli | Onay verildi (28.11.2026) |
 
 Önceki `logo.png` sert kenarlı bir kesimdi (kenarlarda tırtık); kaldırıldı. Logodan ölçülen altın: `#C4A84A`. Açık zeminde okunur metin için koyusu: `#7D6A26`.
 
 ## Ürün fotoğrafları
 
-Hepsi: kaynak = kullanıcı yüklemesi (27.11.2026), işletme onayı ve kullanım izni = **bekleniyor**. Sitedeki açıklamalar yalnızca fotoğrafta görüneni anlatır; ürün adı, fiyat, beden veya stok bilgisi değildir.
+Hepsi: kaynak = kullanıcı yüklemesi (27.11.2026), kullanım onayı = **verildi** (proje sahibinin 28.11.2026 beyanı). Sitedeki açıklamalar yalnızca fotoğrafta görüneni anlatır; ürün adı, fiyat, beden veya stok bilgisi değildir.
 
 | No | Dosya | Sitede | Not |
 | :-- | :--- | :--- | :--- |
@@ -41,14 +41,14 @@ Hepsi: kaynak = kullanıcı yüklemesi (27.11.2026), işletme onayı ve kullanı
 | 10 | mavi-takim | Koleksiyon | Telefon çekimi gibi (ayna selfie) |
 | 11 | takimlar-askida | Koleksiyon | Askılık sahnesi; katalog görünümünde |
 
-**Dikkat:** 01–05, 08, 09 ve 11 numaralı fotoğraflar toptancı/üretici kataloglarında sık görülen stüdyo ve sahne çekimlerine benziyor. Bunların işletmenin kendi çekimi mi, tedarikçi görseli mi, yoksa üretilmiş görsel mi olduğunu dosyalardan anlamak mümkün değil. İşletmeye sorulmalı; tedarikçi görseliyse kullanım izni alınmalı.
+**Not:** 01–05, 08, 09 ve 11 numaralı fotoğraflar toptancı/üretici kataloglarında sık görülen stüdyo ve sahne çekimlerine benziyor. Bunların işletmenin kendi çekimi mi, tedarikçi görseli mi, yoksa üretilmiş görsel mi olduğunu dosyalardan anlamak mümkün değil. İşletmeye sorulmalı; tedarikçi görseliyse kullanım izni alınmalı.
 
 Her fotoğrafın 600 ve 1200 px JPEG'i (mevcut) ve aynı boyutlarda WebP sürümü var. Yüksek çözünürlüklü orijinaller proje dosyalarında korunuyor.
 
 ## Eksik varlıklar (işletmeden istenecek tek liste)
 
-1. Logonun vektör (SVG veya PDF) ya da en az 1000 px şeffaf PNG orijinali, ve logo kullanım onayı.
-2. Her ürün fotoğrafı için: işletmeye ait mi, kim çekti, sitede kullanım izni var mı (yazılı teyit).
+1. Logonun vektör (SVG veya PDF) ya da en az 1000 px şeffaf PNG orijinali (kullanım onayı verildi, 28.11.2026).
+2. ~~Fotoğraf kullanım izni~~ Onay verildi (28.11.2026). İsteğe bağlı: tedarikçi görseli olanlar varsa kayıt için kaynağı.
 3. Mağazanın dış cephe fotoğrafı (Fatih Çarşısı girişi ve iç kapı 35).
 4. Mağaza içi ve ürün teşhir fotoğrafları (en az 2–3 adet, yatay ve dikey).
 5. Varsa ürün kodları veya ürün başına kalıcı bağlantı (Instagram gönderi bağlantısı olabilir).
