@@ -71,15 +71,25 @@
   var top = doc.getElementById("ust");
   var visit = doc.getElementById("ziyaret");
 
-  var maxX = 0, railTop = 0, railLen = 0, x = 0, lastX = 0, vh = 0;
+  var maxX = 0, railTop = 0, railLen = 0, x = 0, lastX = 0, vh = 0, vw = 0, visitTop = Infinity, topH = 64, curNo = "";
+  // Destekleyen tarayıcılarda (Chrome, Edge, Android) askı, kaydırmaya bağlı CSS animasyonuyla
+  // doğrudan ekran kartında kayar; ana iş parçacığı meşgulken bile takılmaz.
+  var scrollTL = !!(win.CSS && CSS.supports && CSS.supports("animation-timeline: view()"));
+  if (scrollTL) root.classList.add("scroll-tl");
 
+  // Tüm ölçümler burada, bir kez yapılır; kaydırma sırasında sayfa düzeni hiç okunmaz.
   function measure() {
-    vh = stage.clientHeight;
-    maxX = Math.max(0, track.scrollWidth - win.innerWidth);
+    vw = win.innerWidth;
+    vh = stage.offsetHeight;
+    maxX = Math.max(0, track.scrollWidth - vw);
+    track.style.setProperty("--max-x", maxX + "px");
     rail.style.height = (vh + maxX) + "px";
     railTop = rail.getBoundingClientRect().top + win.scrollY;
     railLen = maxX;
-    hangs.forEach(function (h) { h._cx = h.offsetLeft + h.offsetWidth / 2; });
+    hangs.forEach(function (h) { h._cx = h.offsetLeft + h.offsetWidth / 2; h._w = h.offsetWidth; });
+    swings.forEach(function (sw) { sw.cx = sw.host.offsetLeft + sw.host.offsetWidth / 2; sw.w = sw.host.offsetWidth + 200; });
+    if (visit) visitTop = visit.getBoundingClientRect().top + win.scrollY;
+    topH = top.offsetHeight;
     render();
   }
 
@@ -89,20 +99,22 @@
   }
 
   function render() {
-    if (stage.scrollLeft) stage.scrollLeft = 0;   // tarayıcının odak/çapa kaydırmasını sıfırla
     var p = progress();
     x = p * maxX;
-    track.style.transform = "translate3d(" + (-x).toFixed(2) + "px,0,0)";
-    if (fill) fill.style.setProperty("--p", p.toFixed(4));
+    if (!scrollTL) {
+      track.style.transform = "translate3d(" + (-x).toFixed(1) + "px,0,0)";
+      if (fill) fill.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    }
     // Ekranın ortasına en yakın parça
-    var mid = x + win.innerWidth * 0.5, best = 0, bd = Infinity;
+    var mid = x + vw * 0.5, best = 0, bd = Infinity;
     for (var i = 0; i < hangs.length; i++) {
       var d = Math.abs(hangs[i]._cx - mid);
       if (d < bd) { bd = d; best = i; }
     }
-    if (curEl) curEl.textContent = hangs[best].getAttribute("data-no");
+    var no = hangs[best].getAttribute("data-no");
+    if (curEl && no !== curNo) { curNo = no; curEl.textContent = no; }
     // Açık zemindeki bölüme gelince üst şerit koyu yazıya döner
-    if (visit) top.classList.toggle("on-light", visit.getBoundingClientRect().top < top.offsetHeight);
+    top.classList.toggle("on-light", win.scrollY + topH > visitTop);
   }
 
   function railScrollTo(px, smooth) {
@@ -192,46 +204,47 @@
   /* ---------- 3. Sallanma ---------- */
   var swings = hangs.map(function (h, i) {
     return {
-      el: h.querySelector(".swing"), tag: h.querySelector(".tagw"),
-      a: 0, v: 0, t: 0, tv: 0,
-      k: 0.028 + (i % 3) * 0.004,      // yay sertliği: askılar biraz farklı salınsın
-      c: 0.06,
-      vis: true
+      host: h, el: h.querySelector(".swing"), tag: h.querySelector(".tagw"),
+      a: 0, v: 0, t: 0, tv: 0, la: 0, lt: 0,
+      k: 0.045 + (i % 3) * 0.006,      // yay sertliği: askılar biraz farklı salınsın
+      c: 0.17                           // güçlü sönüm: bir iki salınımda durulur
     };
   });
   var sign = doc.querySelector(".sign"), bigtag = doc.querySelector(".bigtag");
   [sign, bigtag].forEach(function (el, i) {
-    if (el) swings.push({ el: el, tag: null, a: 0, v: 0, t: 0, tv: 0, k: 0.022 + i * 0.01, c: 0.08, heavy: true, vis: true });
+    if (el) swings.push({ host: el.closest(".panel"), el: el, tag: null, a: 0, v: 0, t: 0, tv: 0, la: 0, lt: 0, k: 0.04 + i * 0.01, c: 0.2, heavy: true });
   });
 
   var running = false, idle = 0;
+  function setRot(el, deg) { el.style.transform = deg ? "rotate(" + deg.toFixed(2) + "deg)" : ""; }
   function physics() {
     var dx = x - lastX; lastX = x;
     // Çok büyük sıçramalar (bağlantıyla atlama) sallamasın; yalnızca gerçek kaydırma hızı etki etsin
-    var force = Math.abs(dx) > 160 ? 0 : Math.max(-40, Math.min(40, dx));
+    var force = Math.abs(dx) > 160 ? 0 : Math.max(-30, Math.min(30, dx));
     var energy = Math.abs(force);
-    var vw = win.innerWidth;
     for (var i = 0; i < swings.length; i++) {
       var s = swings[i];
-      var drive = force * (s.heavy ? 0.006 : 0.018);
-      s.v += -s.k * s.a - s.c * s.v + drive;
+      s.v += -s.k * s.a - s.c * s.v + force * (s.heavy ? 0.004 : 0.012);
       s.a += s.v;
-      if (s.a > 9) { s.a = 9; s.v *= -0.3; } else if (s.a < -9) { s.a = -9; s.v *= -0.3; }
-      s.el.style.setProperty("--a", s.a.toFixed(3) + "deg");
+      if (s.a > 5) { s.a = 5; s.v = 0; } else if (s.a < -5) { s.a = -5; s.v = 0; }
       if (s.tag) {
-        // etiket, askının hareketine gecikmeli ve daha serbest tepki verir
-        s.tv += -0.05 * s.t - 0.05 * s.tv + force * 0.03 - s.v * 0.6;
+        // etiket askıya göre biraz daha serbest, ama o da çabuk durulur
+        s.tv += -0.06 * s.t - 0.16 * s.tv + force * 0.014 - s.v * 0.3;
         s.t += s.tv;
-        if (s.t > 22) { s.t = 22; s.tv *= -0.3; } else if (s.t < -22) { s.t = -22; s.tv *= -0.3; }
-        s.tag.style.setProperty("--t", s.t.toFixed(3) + "deg");
+        if (s.t > 10) { s.t = 10; s.tv = 0; } else if (s.t < -10) { s.t = -10; s.tv = 0; }
         energy += Math.abs(s.tv) + Math.abs(s.t) * 0.05;
       }
       energy += Math.abs(s.v) + Math.abs(s.a) * 0.05;
+      // Yalnızca ekranda görünenleri çiz
+      var on = s.cx === undefined || Math.abs(s.cx - x - vw / 2) < vw / 2 + s.w;
+      var a = on ? s.a : 0, t = on ? s.t : 0;
+      if (Math.abs(a - s.la) > 0.01) { s.la = a; setRot(s.el, Math.abs(a) < 0.01 ? 0 : a); }
+      if (s.tag && Math.abs(t - s.lt) > 0.02) { s.lt = t; setRot(s.tag, Math.abs(t) < 0.02 ? 0 : t); }
     }
-    idle = energy < 0.02 ? idle + 1 : 0;
-    if (idle > 20) {
+    idle = energy < 0.03 ? idle + 1 : 0;
+    if (idle > 8) {
       running = false;
-      swings.forEach(function (s) { s.a = s.v = s.t = s.tv = 0; s.el.style.setProperty("--a", "0deg"); if (s.tag) s.tag.style.setProperty("--t", "0deg"); });
+      swings.forEach(function (s) { s.a = s.v = s.t = s.tv = s.la = s.lt = 0; setRot(s.el, 0); if (s.tag) setRot(s.tag, 0); });
       return;
     }
     requestAnimationFrame(physics);
@@ -249,8 +262,13 @@
     requestAnimationFrame(function () { ticking = false; render(); kick(); });
   }, { passive: true });
 
+  // Telefonda adres çubuğu açılıp kapanınca yalnızca yükseklik değişir; o zaman yeniden ölçme
+  // (yoksa askılığın boyu değişir ve sayfa zıplar). Genişlik değişirse ölç.
   var rt;
-  win.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(measure, 120); });
+  win.addEventListener("resize", function () {
+    if (win.innerWidth === vw && "ontouchstart" in win) return;
+    clearTimeout(rt); rt = setTimeout(measure, 120);
+  });
   win.addEventListener("load", measure);
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measure);
   measure();
@@ -258,8 +276,8 @@
   // Açılış anı: askılar yeni asılmış gibi bir kez salınır
   if (!reduce.matches) {
     swings.forEach(function (s, i) {
-      s.a = (i % 2 ? -1 : 1) * (s.heavy ? 1.6 : 5 + (i % 3));
-      if (s.tag) s.t = (i % 2 ? 1 : -1) * 14;
+      s.a = (i % 2 ? -1 : 1) * (s.heavy ? 0.8 : 2.4 + (i % 3) * 0.4);
+      if (s.tag) s.t = (i % 2 ? 1 : -1) * 5;
     });
     kick();
   }
