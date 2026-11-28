@@ -1,0 +1,65 @@
+# Varlık listesi (logo, fotoğraf, yazı tipi)
+
+Son kontrol: 28 Kasım 2026. Bu liste, sitede kullanılan her görselin nereden geldiğini ve doğrulama durumunu kaydeder.
+
+**Durum özeti:** Logo ve 11 ürün fotoğrafının tamamı proje sahibi tarafından 27 Kasım 2026'da bu projeye yüklendi. İşletmenin (Ayfa Moda) bu dosyaları kendisinin verdiği, fotoğrafların işletmeye ait olduğu ve web sitesinde kullanım izni bulunduğu **henüz yazılı olarak teyit edilmedi**. Bu nedenle site yayına hazır kabul edilmemelidir.
+
+## Doğrulama adımları ve sonuçları
+
+| Adım | Sonuç |
+| :--- | :--- |
+| 1. Kullanıcının sağladığı orijinal dosyalar | Logo (557×557 JPEG) ve 11 fotoğraf proje dosyalarında mevcut. Depodaki görsellerin hepsi bu dosyalardan küçültülmüş; kaynak zinciri izlenebiliyor. |
+| 2. Projedeki kaynak belgeler | "Ayfa Moda Kaynak Dosyası" logo ve ürün fotoğraflarını **eksik kalem** olarak listeliyor; görsellerin kaynağına dair kayıt içermiyor. |
+| 3. Resmî hesap | Kullanıcının yüklediği Instagram ekran görüntüsünde `@ayfa_moda_` profil fotoğrafı aynı altın AF monogramı. Profilde "AYFA MODA, Isparta, Sipariş için DM, moda.ayfa@gmail.com, Ayfa Modaa" yazıyor. Instagram'ın kendisine bu oturumdan erişilemedi (robots/giriş engeli); ürün fotoğraflarının hesapta yayımlanıp yayımlanmadığı **kontrol edilemedi**. |
+
+## Logo
+
+| Dosya | Kaynak | Durum |
+| :--- | :--- | :--- |
+| `assets/img/logo-ayfa.png` (564 px, şeffaf) | Kullanıcının yüklediği orijinal JPEG'den beyaz zemin şeffaflığa çevrildi. Harfler, oran ve renk değiştirilmedi; yeniden çizilmedi. | Instagram profil fotoğrafıyla görsel olarak eşleşiyor. İşletmeden vektör (SVG/PDF) veya yüksek çözünürlüklü orijinal **bekleniyor**. |
+| `logo-ayfa-128.png/.webp` | Yukarıdakinin küçültülmüşü; header, mağaza bandı, footer | Aynı |
+| `favicon-32.png`, `apple-touch-icon.png` | Logo, fildişi zemin üzerinde | Aynı |
+| `og-ayfa.jpg` (1200×630) | Logo + açılış fotoğrafı, paylaşım görseli | Fotoğraf onayına bağlı |
+
+Önceki `logo.png` sert kenarlı bir kesimdi (kenarlarda tırtık); kaldırıldı. Logodan ölçülen altın: `#C4A84A`. Açık zeminde okunur metin için koyusu: `#7D6A26`.
+
+## Ürün fotoğrafları
+
+Hepsi: kaynak = kullanıcı yüklemesi (27.11.2026), işletme onayı ve kullanım izni = **bekleniyor**. Sitedeki açıklamalar yalnızca fotoğrafta görüneni anlatır; ürün adı, fiyat, beden veya stok bilgisi değildir.
+
+| No | Dosya | Sitede | Not |
+| :-- | :--- | :--- | :--- |
+| 01 | pembe-kemerli-elbise | Açılış (ana) | Stüdyo / katalog çekimi görünümünde |
+| 02 | pliseli-etekler | Açılış (yan) | Katalog çekimi görünümünde |
+| 03 | cicekli-elbise | Koleksiyon | Sokak çekimi; katalog görünümünde |
+| 04 | yesil-cicekli-elbise | Koleksiyon | Sokak çekimi; katalog görünümünde |
+| 05 | cicekli-elbiseler-askida | Koleksiyon | Askılık sahnesi; katalog görünümünde |
+| 06 | pembe-gomlek-detay | Koleksiyon | Üçlü kolaj, telefon çekimi gibi |
+| 07 | cizgili-elbise | Koleksiyon | Telefon çekimi gibi (ayna, vitrin) |
+| 08 | bordo-pliseli-takim | Koleksiyon | Stüdyo çekimi |
+| 09 | siyah-takim | Koleksiyon | Stüdyo çekimi |
+| 10 | mavi-takim | Koleksiyon | Telefon çekimi gibi (ayna selfie) |
+| 11 | takimlar-askida | Koleksiyon | Askılık sahnesi; katalog görünümünde |
+
+**Dikkat:** 01–05, 08, 09 ve 11 numaralı fotoğraflar toptancı/üretici kataloglarında sık görülen stüdyo ve sahne çekimlerine benziyor. Bunların işletmenin kendi çekimi mi, tedarikçi görseli mi, yoksa üretilmiş görsel mi olduğunu dosyalardan anlamak mümkün değil. İşletmeye sorulmalı; tedarikçi görseliyse kullanım izni alınmalı.
+
+Her fotoğrafın 600 ve 1200 px JPEG'i (mevcut) ve aynı boyutlarda WebP sürümü var. Yüksek çözünürlüklü orijinaller proje dosyalarında korunuyor.
+
+## Eksik varlıklar (işletmeden istenecek tek liste)
+
+1. Logonun vektör (SVG veya PDF) ya da en az 1000 px şeffaf PNG orijinali, ve logo kullanım onayı.
+2. Her ürün fotoğrafı için: işletmeye ait mi, kim çekti, sitede kullanım izni var mı (yazılı teyit).
+3. Mağazanın dış cephe fotoğrafı (Fatih Çarşısı girişi ve iç kapı 35).
+4. Mağaza içi ve ürün teşhir fotoğrafları (en az 2–3 adet, yatay ve dikey).
+5. Varsa ürün kodları veya ürün başına kalıcı bağlantı (Instagram gönderi bağlantısı olabilir).
+6. Gerçek kategoriler (ör. elbise / takım / etek / tesettür) ve hangi fotoğrafın hangisine girdiği. Filtreler bu bilgi gelince eklenecek.
+7. İsteğe bağlı: mağazada çekilmiş kısa, sessiz video.
+8. Yayın adresi (alan adı veya GitHub Pages). Canonical, og:url ve mutlak paylaşım görseli adresi buna göre doldurulacak.
+9. Google puanı ve yorum sayısının güncel hâli (kaynak dosyadaki 5,0 / 12 yorum, 27.11.2026 tarihli).
+
+## Yazı tipleri
+
+| Dosya | Kaynak | Lisans |
+| :--- | :--- | :--- |
+| `assets/fonts/bodoni-moda-*.woff2` | Fontsource `@fontsource-variable/bodoni-moda` 5.3.0 | SIL OFL 1.1 (`OFL-BodoniModa.txt`) |
+| `assets/fonts/jost-*.woff2` | Fontsource `@fontsource-variable/jost` 5.3.0 | SIL OFL 1.1 (`OFL-Jost.txt`) |
