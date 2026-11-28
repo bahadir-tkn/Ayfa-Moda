@@ -29,17 +29,17 @@ Hepsi: kaynak = kullanıcı yüklemesi (27.11.2026), kullanım onayı = **verild
 
 | No | Dosya | Sitede | Not |
 | :-- | :--- | :--- | :--- |
-| 01 | pembe-kemerli-elbise | Açılış (ana) | Stüdyo / katalog çekimi görünümünde |
-| 02 | pliseli-etekler | Açılış (yan) | Katalog çekimi görünümünde |
-| 03 | cicekli-elbise | Koleksiyon | Sokak çekimi; katalog görünümünde |
-| 04 | yesil-cicekli-elbise | Koleksiyon | Sokak çekimi; katalog görünümünde |
-| 05 | cicekli-elbiseler-askida | Koleksiyon | Askılık sahnesi; katalog görünümünde |
-| 06 | pembe-gomlek-detay | Koleksiyon | Üçlü kolaj, telefon çekimi gibi |
-| 07 | cizgili-elbise | Koleksiyon | Telefon çekimi gibi (ayna, vitrin) |
-| 08 | bordo-pliseli-takim | Koleksiyon | Stüdyo çekimi |
-| 09 | siyah-takim | Koleksiyon | Stüdyo çekimi |
-| 10 | mavi-takim | Koleksiyon | Telefon çekimi gibi (ayna selfie) |
-| 11 | takimlar-askida | Koleksiyon | Askılık sahnesi; katalog görünümünde |
+| 01 | pembe-kemerli-elbise | Askılık | Stüdyo / katalog çekimi görünümünde |
+| 02 | pliseli-etekler | Askılık | Katalog çekimi görünümünde |
+| 03 | cicekli-elbise | Askılık | Sokak çekimi; katalog görünümünde |
+| 04 | yesil-cicekli-elbise | Askılık | Sokak çekimi; katalog görünümünde |
+| 05 | cicekli-elbiseler-askida | Askılık | Askılık sahnesi; katalog görünümünde |
+| 06 | pembe-gomlek-detay | Askılık | Üçlü kolaj, telefon çekimi gibi |
+| 07 | cizgili-elbise | Askılık | Telefon çekimi gibi (ayna, vitrin) |
+| 08 | bordo-pliseli-takim | Askılık | Stüdyo çekimi |
+| 09 | siyah-takim | Askılık | Stüdyo çekimi |
+| 10 | mavi-takim | Askılık | Telefon çekimi gibi (ayna selfie) |
+| 11 | takimlar-askida | Askılık | Askılık sahnesi; katalog görünümünde |
 
 **Not:** 01–05, 08, 09 ve 11 numaralı fotoğraflar toptancı/üretici kataloglarında sık görülen stüdyo ve sahne çekimlerine benziyor. Bunların işletmenin kendi çekimi mi, tedarikçi görseli mi, yoksa üretilmiş görsel mi olduğunu dosyalardan anlamak mümkün değil. İşletmeye sorulmalı; tedarikçi görseliyse kullanım izni alınmalı.
 
@@ -61,5 +61,5 @@ Her fotoğrafın 600 ve 1200 px JPEG'i (mevcut) ve aynı boyutlarda WebP sürüm
 
 | Dosya | Kaynak | Lisans |
 | :--- | :--- | :--- |
-| `assets/fonts/bodoni-moda-*.woff2` | Fontsource `@fontsource-variable/bodoni-moda` 5.3.0 | SIL OFL 1.1 (`OFL-BodoniModa.txt`) |
-| `assets/fonts/jost-*.woff2` | Fontsource `@fontsource-variable/jost` 5.3.0 | SIL OFL 1.1 (`OFL-Jost.txt`) |
+| `assets/fonts/bodoni-moda-*-standard-{normal,italic}.woff2` | Fontsource `@fontsource-variable/bodoni-moda` 5.3.0 | SIL OFL 1.1 (`OFL-BodoniModa.txt`) |
+| `assets/fonts/hanken-grotesk-*.woff2` | Fontsource `@fontsource-variable/hanken-grotesk` 5.3.0 | SIL OFL 1.1 (`OFL-HankenGrotesk.txt`) |

@@ -1,280 +1,325 @@
-/* Ayfa Moda — etkileşimler
-   JS yoksa: menü bağlantıları görünür, görseller büyük JPEG'e bağlanır, WhatsApp bağlantıları statik mesajla çalışır. */
+/* Ayfa Moda — askılık davranışları
+   1. Açık/kapalı durumu (İstanbul saatiyle)
+   2. Askılık: dikey kaydırma -> yatay ilerleme (yatay tekerlek, dokunmatik kaydırma, klavye odağı, #bağlantılar)
+   3. Askıların sallanması (kaydırma hızına bağlı yay fiziği)
+   4. Büyük görsel penceresi
+   5. WhatsApp mesajlarına fotoğrafın bağlantısı
+   Çalışma saatleri üç yerde aynı tutulmalı: index.html (liste + JSON-LD) ve aşağıdaki HOURS. */
 (function () {
   "use strict";
+  var doc = document, root = doc.documentElement, win = window;
+  var reduce = win.matchMedia("(prefers-reduced-motion: reduce)");
 
-  var doc = document;
-  var root = doc.documentElement;
-  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var reduce = function () { return reduceMQ.matches; };
-
-  /* ---------- Çalışma saatleri (Europe/Istanbul) ----------
-     Tek kaynak: tablo, metin ve JSON-LD ile aynı. 0 = Pazar. */
+  /* ---------- 1. Açık / kapalı ---------- */
   var HOURS = { 0: [12, 20], 1: [9, 20], 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], 6: [9, 20] };
-  var AT = { 9: "09:00’da", 12: "12:00’de" };
-  var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  var fmt = null;
-  try {
-    fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Istanbul", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-  } catch (e) { fmt = null; }
+  var AT = { 9: "09:00’da", 12: "12:00’de" };          // açılış saatinin Türkçe eki
+  var UNTIL = { 20: "20:00’ye" };
+  var WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 
+  function istanbulNow() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Istanbul", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return { day: WD[o.weekday], min: (+o.hour % 24) * 60 + (+o.minute) };
+    } catch (e) {
+      var d = new Date();
+      return { day: d.getDay(), min: d.getHours() * 60 + d.getMinutes() };
+    }
+  }
   function updateStatus() {
-    if (!fmt) return;
-    var parts = fmt.formatToParts(new Date());
-    var get = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; };
-    var day = DAYS.indexOf(get("weekday"));
-    var mins = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
-    if (day < 0 || isNaN(mins)) return;
-
-    var rows = doc.querySelectorAll("#saatler tr");
-    for (var r = 0; r < rows.length; r++) {
-      if (rows[r].getAttribute("data-day") === String(day)) rows[r].setAttribute("aria-current", "date");
-      else rows[r].removeAttribute("aria-current");
-    }
-    var h = HOURS[day], open = false, text;
-    if (mins >= h[0] * 60 && mins < h[1] * 60) {
-      open = true; text = "Şu an açık · bugün 20:00’ye kadar";
-    } else if (mins < h[0] * 60) {
-      text = "Şu an kapalı · bugün " + AT[h[0]] + " açılıyor";
-    } else {
-      text = "Şu an kapalı · yarın " + AT[HOURS[(day + 1) % 7][0]] + " açılıyor";
-    }
-    var el = doc.getElementById("durum");
-    var t = doc.getElementById("durum-metin");
-    if (el && t && t.textContent !== text) { el.setAttribute("data-open", String(open)); t.textContent = text; }
+    var n = istanbulNow(), h = HOURS[n.day], open = n.min >= h[0] * 60 && n.min < h[1] * 60, text;
+    if (open) text = "Şu an açık. Bugün " + UNTIL[h[1]] + " kadar.";
+    else if (n.min < h[0] * 60) text = "Şu an kapalı. Bugün " + AT[h[0]] + " açılıyor.";
+    else text = "Şu an kapalı. Yarın " + AT[HOURS[(n.day + 1) % 7][0]] + " açılıyor.";
+    doc.querySelectorAll("[data-status]").forEach(function (el) {
+      el.classList.toggle("is-open", open);
+      el.classList.toggle("is-closed", !open);
+      el.querySelector("[data-status-text]").textContent = text;
+    });
+    doc.querySelectorAll(".hours-list li").forEach(function (li) {
+      li.classList.toggle("is-today", +li.getAttribute("data-day") === n.day);
+    });
   }
   updateStatus();
-  setInterval(function () { if (!doc.hidden) updateStatus(); }, 60000);
-  doc.addEventListener("visibilitychange", function () { if (!doc.hidden) updateStatus(); });
-  var yil = doc.getElementById("yil");
-  if (yil) yil.textContent = String(new Date().getFullYear());
+  setInterval(updateStatus, 60000);
 
-  /* ---------- WhatsApp mesajlarına kalıcı fotoğraf bağlantısı ----------
-     Sayfa http(s) üzerinden yayındaysa mesaja fotoğrafın sayfa içi adresi eklenir. */
+  var year = doc.querySelector("[data-year]");
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  /* ---------- 5. WhatsApp bağlantıları ---------- */
   if (/^https?:$/.test(location.protocol)) {
     var base = location.origin + location.pathname;
-    var asks = doc.querySelectorAll("a[data-wa]");
-    for (var a = 0; a < asks.length; a++) {
-      var fig = asks[a].closest("figure");
-      var id = fig ? fig.id : "pembe-kemerli-elbise";
+    doc.querySelectorAll("a[data-wa]").forEach(function (a) {
+      var fig = a.closest(".hang");
+      if (!fig) return;
       try {
-        var u = new URL(asks[a].href);
-        var text = (u.searchParams.get("text") || "") + " " + base + "#" + id;
-        asks[a].href = u.origin + u.pathname + "?text=" + encodeURIComponent(text);
+        var u = new URL(a.href);
+        var text = (u.searchParams.get("text") || "") + " " + base + "#" + fig.id;
+        a.href = u.origin + u.pathname + "?text=" + encodeURIComponent(text);
       } catch (e) { /* statik mesaj kalır */ }
-    }
+    });
   }
 
-  /* ---------- Header: kaydırmada kompakt ---------- */
+  /* ---------- 2. Askılık ---------- */
+  var rail = doc.querySelector(".rail");
+  var stage = doc.querySelector(".stage");
+  var track = doc.querySelector(".track");
+  var hangs = [].slice.call(doc.querySelectorAll(".hang"));
+  var curEl = doc.querySelector("[data-cur]");
+  var fill = doc.querySelector(".floor-fill");
   var top = doc.getElementById("ust");
-  var sentinelY = 24;
-  function onScrollHeader() { top.classList.toggle("is-compact", window.scrollY > sentinelY); }
-  onScrollHeader();
+  var visit = doc.getElementById("ziyaret");
 
-  /* ---------- Aktif bölüm ---------- */
-  var navLinks = doc.querySelectorAll(".nav ul a");
-  if ("IntersectionObserver" in window) {
-    var secIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        for (var i = 0; i < navLinks.length; i++) {
-          if (navLinks[i].getAttribute("href") === "#" + en.target.id) navLinks[i].setAttribute("aria-current", "true");
-          else navLinks[i].removeAttribute("aria-current");
-        }
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    ["koleksiyon", "magaza", "yorumlar", "ziyaret"].forEach(function (id) { var s = doc.getElementById(id); if (s) secIO.observe(s); });
-    var heroSec = doc.querySelector(".hero"); if (heroSec) secIO.observe(heroSec);
+  var maxX = 0, railTop = 0, railLen = 0, x = 0, lastX = 0, vh = 0;
+
+  function measure() {
+    vh = stage.clientHeight;
+    maxX = Math.max(0, track.scrollWidth - win.innerWidth);
+    rail.style.height = (vh + maxX) + "px";
+    railTop = rail.getBoundingClientRect().top + win.scrollY;
+    railLen = maxX;
+    hangs.forEach(function (h) { h._cx = h.offsetLeft + h.offsetWidth / 2; });
+    render();
   }
 
-  /* ---------- Mobil menü ---------- */
-  var menuBtn = doc.querySelector(".menu-btn");
-  var menu = doc.getElementById("menu");
-  var menuMQ = window.matchMedia("(max-width: 899.98px)");
-  var outside = [doc.getElementById("icerik"), doc.querySelector(".foot"), doc.querySelector(".dock")];
-  if (menuBtn && menu) {
-    menuBtn.hidden = false;
-    var items = menu.querySelectorAll("li");
-    for (var n = 0; n < items.length; n++) items[n].style.setProperty("--n", n);
-    var setMenu = function (open, returnFocus) {
-      menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.querySelector(".menu-label").textContent = open ? "Kapat" : "Menü";
-      menu.classList.toggle("is-open", open);
-      root.classList.toggle("dock-hidden", open);
-      outside.forEach(function (el) { if (el) { if (open) el.setAttribute("inert", ""); else el.removeAttribute("inert"); } });
-      if (open) { var first = menu.querySelector("a"); if (first) first.focus({ preventScroll: true }); }
-      else if (returnFocus) menuBtn.focus({ preventScroll: true });
-    };
-    menuBtn.addEventListener("click", function () { setMenu(menuBtn.getAttribute("aria-expanded") !== "true", true); });
-    menu.addEventListener("click", function (e) { if (e.target.closest("a") && menuMQ.matches) setMenu(false, false); });
-    doc.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") { setMenu(false, true); }
-      if (e.key === "Tab" && menuBtn.getAttribute("aria-expanded") === "true") {
-        // Odak üst bar ile menü içinde kalsın
-        var f = top.querySelectorAll("a[href], button:not([hidden])");
-        var vis = Array.prototype.filter.call(f, function (x) { return x.offsetParent !== null || x === menuBtn; });
-        var firstEl = vis[0], lastEl = vis[vis.length - 1];
-        if (e.shiftKey && doc.activeElement === firstEl) { e.preventDefault(); lastEl.focus(); }
-        else if (!e.shiftKey && doc.activeElement === lastEl) { e.preventDefault(); firstEl.focus(); }
-      }
-    });
-    var onMQ = function () { if (!menuMQ.matches) setMenu(false, false); };
-    if (menuMQ.addEventListener) menuMQ.addEventListener("change", onMQ); else menuMQ.addListener(onMQ);
+  function progress() {
+    if (!railLen) return 0;
+    return Math.min(1, Math.max(0, (win.scrollY - railTop) / railLen));
   }
 
-  /* ---------- Görünür olunca açılma ---------- */
-  var reveals = doc.querySelectorAll("[data-reveal]");
-  if ("IntersectionObserver" in window && !reduce()) {
-    var batch = [];
-    var flush = null;
-    var revIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        revIO.unobserve(en.target);
-        batch.push(en.target);
-      });
-      if (!flush) flush = requestAnimationFrame(function () {
-        batch.sort(function (x, y) { return x.getBoundingClientRect().top - y.getBoundingClientRect().top || x.getBoundingClientRect().left - y.getBoundingClientRect().left; });
-        batch.forEach(function (el, k) {
-          if (el.classList.contains("tile")) el.style.setProperty("--i", Math.min(k, 4));
-          el.classList.add("is-in");
-          if (el.classList.contains("tile")) setTimeout(function () { el.style.setProperty("--i", 0); }, 1600);
-        });
-        batch = []; flush = null;
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    for (var r2 = 0; r2 < reveals.length; r2++) revIO.observe(reveals[r2]);
-  } else {
-    for (var r3 = 0; r3 < reveals.length; r3++) reveals[r3].classList.add("is-in");
-  }
-
-  /* ---------- Sınırlı parallax (yalnızca geniş ekran, ince imleç, hareket izni) ---------- */
-  var parallaxEls = doc.querySelectorAll("[data-parallax]");
-  var pMQ = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
-  var ticking = false;
-  function parallax() {
-    ticking = false;
-    var on = pMQ.matches && !reduce();
-    var vh = window.innerHeight;
-    for (var i = 0; i < parallaxEls.length; i++) {
-      var el = parallaxEls[i];
-      if (!on) { el.style.transform = ""; continue; }
-      var rect = el.getBoundingClientRect();
-      if (rect.bottom < -100 || rect.top > vh + 100) continue;
-      var center = rect.top + rect.height / 2 - vh / 2;
-      var y = Math.max(-48, Math.min(48, center * parseFloat(el.getAttribute("data-parallax"))));
-      el.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
+  function render() {
+    if (stage.scrollLeft) stage.scrollLeft = 0;   // tarayıcının odak/çapa kaydırmasını sıfırla
+    var p = progress();
+    x = p * maxX;
+    track.style.transform = "translate3d(" + (-x).toFixed(2) + "px,0,0)";
+    if (fill) fill.style.setProperty("--p", p.toFixed(4));
+    // Ekranın ortasına en yakın parça
+    var mid = x + win.innerWidth * 0.5, best = 0, bd = Infinity;
+    for (var i = 0; i < hangs.length; i++) {
+      var d = Math.abs(hangs[i]._cx - mid);
+      if (d < bd) { bd = d; best = i; }
     }
+    if (curEl) curEl.textContent = hangs[best].getAttribute("data-no");
+    // Açık zemindeki bölüme gelince üst şerit koyu yazıya döner
+    if (visit) top.classList.toggle("on-light", visit.getBoundingClientRect().top < top.offsetHeight);
   }
-  window.addEventListener("scroll", function () {
-    onScrollHeader();
-    if (!ticking && parallaxEls.length) { ticking = true; requestAnimationFrame(parallax); }
+
+  function railScrollTo(px, smooth) {
+    var y = railTop + Math.min(maxX, Math.max(0, px));
+    win.scrollTo({ top: y, behavior: smooth && !reduce.matches ? "smooth" : "instant" });
+  }
+  function centerOn(el, smooth) {
+    var left = 0, n = el;
+    while (n && n !== track) { left += n.offsetLeft; n = n.offsetParent; }
+    railScrollTo(left + el.offsetWidth / 2 - win.innerWidth / 2, smooth);
+  }
+
+  // Yatay tekerlek / dokunmatik yüzey: yatay hareketi askıda ilerlemeye çevir
+  function pinned() {
+    var y = win.scrollY;
+    return y >= railTop - 2 && y <= railTop + railLen + 2;
+  }
+  stage.addEventListener("wheel", function (e) {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && pinned()) {
+      e.preventDefault();
+      win.scrollBy(0, e.deltaX);
+    }
+  }, { passive: false });
+
+  // Dokunmatik: yatay parmak hareketi de askıyı kaydırır (ataletli)
+  var tStart = null, axis = null, tLast = 0, tY0 = 0, vel = 0, tTime = 0, glide = 0;
+  stage.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) return;
+    cancelAnimationFrame(glide);
+    var t = e.touches[0];
+    tStart = { x: t.clientX, y: t.clientY }; axis = null; tLast = t.clientX; tY0 = win.scrollY; vel = 0; tTime = performance.now();
   }, { passive: true });
-  window.addEventListener("resize", parallax);
-  parallax();
+  stage.addEventListener("touchmove", function (e) {
+    if (!tStart) return;
+    var t = e.touches[0], dx = t.clientX - tStart.x, dy = t.clientY - tStart.y;
+    if (!axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    if (axis === "x") {
+      e.preventDefault();
+      var now = performance.now(), step = t.clientX - tLast;
+      vel = 0.8 * (step / Math.max(1, now - tTime)) + 0.2 * vel;
+      tLast = t.clientX; tTime = now;
+      win.scrollTo(0, tY0 - dx * 1.15);
+    }
+  }, { passive: false });
+  stage.addEventListener("touchend", function () {
+    if (axis === "x" && !reduce.matches && Math.abs(vel) > 0.1) {
+      var v = -vel * 16 * 1.15;
+      (function step() {
+        v *= 0.95;
+        win.scrollBy(0, v);
+        if (Math.abs(v) > 0.5) glide = requestAnimationFrame(step);
+      })();
+    }
+    tStart = null; axis = null;
+  });
 
-  /* ---------- Büyük görsel penceresi ---------- */
-  var lb = doc.getElementById("lb");
-  var triggers = Array.prototype.slice.call(doc.querySelectorAll("[data-lightbox]"));
-  triggers.sort(function (x, y) { return +x.getAttribute("data-lightbox") - +y.getAttribute("data-lightbox"); });
-  if (lb && typeof lb.showModal === "function" && triggers.length) {
-    var lbImg = doc.getElementById("lb-img");
-    var lbNum = doc.getElementById("lb-num");
-    var lbDesc = doc.getElementById("lb-desc");
-    var lbAsk = doc.getElementById("lb-ask");
-    var lbCount = doc.getElementById("lb-count");
-    var current = 0, opener = null;
+  // Klavye: odak askıdaki bir öğeye gelince onu ekrana getir; sol/sağ oklar askıda gezdirir
+  track.addEventListener("focusin", function (e) {
+    var el = e.target.closest(".hang, .panel");
+    if (el) centerOn(el, false);
+    stage.scrollLeft = 0;
+  });
+  doc.addEventListener("keydown", function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (lb && lb.open) return;
+    if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && pinned()) {
+      e.preventDefault();
+      win.scrollBy({ top: (e.key === "ArrowRight" ? 1 : -1) * win.innerWidth * 0.6, behavior: reduce.matches ? "auto" : "smooth" });
+    }
+  });
 
-    var show = function (idx, dir) {
-      current = (idx + triggers.length) % triggers.length;
-      var t = triggers[current];
-      var img = t.querySelector("img");
-      var fig = t.closest("figure");
-      var ask = fig ? fig.querySelector("a[data-wa]") : null;
-      if (!ask) ask = doc.querySelector('a[data-wa="' + parseInt(t.getAttribute("data-num"), 10) + '"]');
-      lbImg.src = t.getAttribute("href");
-      lbImg.alt = img ? img.alt : "";
-      lbNum.textContent = t.getAttribute("data-num");
-      lbDesc.textContent = t.getAttribute("data-desc");
-      lbAsk.href = ask ? ask.href : "https://wa.me/905050767076";
-      lbAsk.setAttribute("aria-label", "Bu ürünü WhatsApp’tan sor: " + t.getAttribute("data-desc"));
-      lbCount.textContent = (current + 1) + " / " + triggers.length;
-      if (dir && !reduce() && lbImg.animate) {
-        lbImg.animate([{ opacity: 0, transform: "translateX(" + (dir * 24) + "px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.16,1,.3,1)" });
-      }
-      // Komşu görseli önceden yükle
-      var nx = triggers[(current + 1) % triggers.length];
-      if (nx) { var pre = new Image(); pre.src = nx.getAttribute("href"); }
-    };
-
-    var open = function (idx, from) {
-      opener = from || null;
-      show(idx, 0);
-      lb.showModal();
-      root.classList.add("lb-open", "dock-hidden");
-      if (!reduce() && lb.animate) {
-        lb.querySelector(".lb-frame").animate([{ opacity: 0, transform: "translateY(16px) scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" });
-      }
-      lb.querySelector(".lb-close").focus();
-    };
-
-    var closing = false;
-    var close = function () {
-      if (closing || !lb.open) return;
-      var done = function () {
-        closing = false;
-        lb.close();
-        root.classList.remove("lb-open", "dock-hidden");
-        if (opener) opener.focus({ preventScroll: true });
-      };
-      if (!reduce() && lb.animate) {
-        closing = true;
-        var anim = lb.querySelector(".lb-frame").animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(12px) scale(.985)" }], { duration: 220, easing: "ease-in" });
-        anim.onfinish = done;
-      } else done();
-    };
-
-    triggers.forEach(function (t, i) {
-      t.setAttribute("role", "button");
-      t.setAttribute("aria-haspopup", "dialog");
-      t.addEventListener("click", function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // yeni sekmede açma serbest
-        e.preventDefault();
-        open(i, t);
-      });
-      t.addEventListener("keydown", function (e) { if (e.key === " ") { e.preventDefault(); open(i, t); } });
-    });
-    lb.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-lb]");
-      if (b) {
-        var act = b.getAttribute("data-lb");
-        if (act === "close") close();
-        if (act === "next") show(current + 1, 1);
-        if (act === "prev") show(current - 1, -1);
-        return;
-      }
-      if (e.target === lb) close(); // arka plana tıklama
-    });
-    lb.addEventListener("cancel", function (e) { e.preventDefault(); close(); }); // Escape
-    lb.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1, 1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1, -1); }
-      if (e.key === "Tab") {
-        var f = lb.querySelectorAll("a[href], button");
-        var first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    });
-    // Kaydırma hareketi
-    var sx = null, sy = null;
-    var stage = lb.querySelector(".lb-stage");
-    stage.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-    stage.addEventListener("touchend", function (e) {
-      if (sx === null) return;
-      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
-      sx = sy = null;
-    }, { passive: true });
+  // Fotoğraf bağlantıları (#cicekli-elbise gibi) askıdaki yerine götürür
+  function goHash(smooth) {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return false;
+    var el = doc.getElementById(id);
+    if (el && track.contains(el)) { centerOn(el, smooth); return true; }
+    return false;
   }
+  doc.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1), el = id && doc.getElementById(id);
+    if (el && track.contains(el)) { e.preventDefault(); history.pushState(null, "", "#" + id); centerOn(el, true); }
+  });
+
+  /* ---------- 3. Sallanma ---------- */
+  var swings = hangs.map(function (h, i) {
+    return {
+      el: h.querySelector(".swing"), tag: h.querySelector(".tagw"),
+      a: 0, v: 0, t: 0, tv: 0,
+      k: 0.028 + (i % 3) * 0.004,      // yay sertliği: askılar biraz farklı salınsın
+      c: 0.06,
+      vis: true
+    };
+  });
+  var sign = doc.querySelector(".sign"), bigtag = doc.querySelector(".bigtag");
+  [sign, bigtag].forEach(function (el, i) {
+    if (el) swings.push({ el: el, tag: null, a: 0, v: 0, t: 0, tv: 0, k: 0.022 + i * 0.01, c: 0.08, heavy: true, vis: true });
+  });
+
+  var running = false, idle = 0;
+  function physics() {
+    var dx = x - lastX; lastX = x;
+    // Çok büyük sıçramalar (bağlantıyla atlama) sallamasın; yalnızca gerçek kaydırma hızı etki etsin
+    var force = Math.abs(dx) > 160 ? 0 : Math.max(-40, Math.min(40, dx));
+    var energy = Math.abs(force);
+    var vw = win.innerWidth;
+    for (var i = 0; i < swings.length; i++) {
+      var s = swings[i];
+      var drive = force * (s.heavy ? 0.006 : 0.018);
+      s.v += -s.k * s.a - s.c * s.v + drive;
+      s.a += s.v;
+      if (s.a > 9) { s.a = 9; s.v *= -0.3; } else if (s.a < -9) { s.a = -9; s.v *= -0.3; }
+      s.el.style.setProperty("--a", s.a.toFixed(3) + "deg");
+      if (s.tag) {
+        // etiket, askının hareketine gecikmeli ve daha serbest tepki verir
+        s.tv += -0.05 * s.t - 0.05 * s.tv + force * 0.03 - s.v * 0.6;
+        s.t += s.tv;
+        if (s.t > 22) { s.t = 22; s.tv *= -0.3; } else if (s.t < -22) { s.t = -22; s.tv *= -0.3; }
+        s.tag.style.setProperty("--t", s.t.toFixed(3) + "deg");
+        energy += Math.abs(s.tv) + Math.abs(s.t) * 0.05;
+      }
+      energy += Math.abs(s.v) + Math.abs(s.a) * 0.05;
+    }
+    idle = energy < 0.02 ? idle + 1 : 0;
+    if (idle > 20) {
+      running = false;
+      swings.forEach(function (s) { s.a = s.v = s.t = s.tv = 0; s.el.style.setProperty("--a", "0deg"); if (s.tag) s.tag.style.setProperty("--t", "0deg"); });
+      return;
+    }
+    requestAnimationFrame(physics);
+  }
+  function kick() {
+    if (reduce.matches || running) return;
+    running = true; idle = 0; lastX = x;
+    requestAnimationFrame(physics);
+  }
+
+  var ticking = false;
+  win.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; render(); kick(); });
+  }, { passive: true });
+
+  var rt;
+  win.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(measure, 120); });
+  win.addEventListener("load", measure);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measure);
+  measure();
+
+  // Açılış anı: askılar yeni asılmış gibi bir kez salınır
+  if (!reduce.matches) {
+    swings.forEach(function (s, i) {
+      s.a = (i % 2 ? -1 : 1) * (s.heavy ? 1.6 : 5 + (i % 3));
+      if (s.tag) s.t = (i % 2 ? 1 : -1) * 14;
+    });
+    kick();
+  }
+  if (location.hash) setTimeout(function () { goHash(false); }, 60);
+  win.addEventListener("hashchange", function () { goHash(true); });
+
+  /* ---------- 4. Büyük görsel ---------- */
+  var lb = doc.getElementById("lb");
+  if (!lb || typeof lb.showModal !== "function") return;
+  var lbImg = lb.querySelector(".lb-img"), lbNo = lb.querySelector(".lb-no"), lbD = lb.querySelector(".lb-d"),
+      lbAsk = lb.querySelector(".lb-ask"), lbCount = lb.querySelector(".lb-count"), cur = 0, opener = null;
+  var items = hangs.map(function (h) {
+    var img = h.querySelector("img");
+    return {
+      id: h.id, no: h.getAttribute("data-no"), alt: img.alt,
+      src: img.getAttribute("src").replace("-600.jpg", "-1200.jpg"),
+      w: img.getAttribute("width"), h: img.getAttribute("height"),
+      ask: h.querySelector(".tag-ask").href
+    };
+  });
+  function show(i) {
+    cur = (i + items.length) % items.length;
+    var it = items[cur];
+    lbImg.src = it.src; lbImg.alt = it.alt; lbImg.width = it.w; lbImg.height = it.h;
+    lbNo.textContent = it.no; lbD.textContent = it.alt; lbAsk.href = it.ask;
+    lbCount.textContent = it.no + " / " + items.length;
+    lb.setAttribute("aria-label", "Fotoğraf " + it.no + ": " + it.alt);
+    // komşu görseli önceden yükle
+    new Image().src = items[(cur + 1) % items.length].src;
+  }
+  doc.querySelectorAll("[data-open]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      opener = b; show(+b.getAttribute("data-open"));
+      lb.showModal(); root.style.overflow = "hidden";
+    });
+  });
+  lb.querySelector(".lb-prev").addEventListener("click", function () { show(cur - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", function () { show(cur + 1); });
+  lb.querySelector(".lb-close").addEventListener("click", function () { lb.close(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-fig")) lb.close(); });
+  lb.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+  });
+  lb.addEventListener("close", function () {
+    root.style.overflow = "";
+    // Kapanınca askı, son bakılan parçaya gelsin
+    var el = doc.getElementById(items[cur].id);
+    if (el) centerOn(el, false);
+    if (opener) {
+      var b = el ? el.querySelector(".photo") : opener;
+      b.focus({ preventScroll: true });
+    }
+  });
+  var sx = null;
+  lb.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
 })();
